@@ -1,0 +1,102 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Nightshift in the MSP account: a Lambda that triages every CloudWatch alarm with a Strands agent on Amazon
+  Bedrock, a DynamoDB table for reports, and an SNS topic for on-call notifications.
+
+Parameters:
+  CodeBucket: { Type: String, Description: S3 bucket holding the Lambda package }
+  CodeKey: { Type: String, Default: nightshift/lambda.zip }
+  ModelId: { Type: String, Default: us.anthropic.claude-haiku-4-5-20251001-v1:0 }
+  AccountsJson:
+    Type: String
+    Default: "[]"
+    Description: 'Managed accounts, e.g. [{"id":"111122223333","name":"acme-prod","customer":"Acme","region":"us-east-1","role_arn":"arn:aws:iam::111122223333:role/nightshift-readonly","external_id":"..."}]'
+  NotifyEmail: { Type: String, Default: "", Description: Optional on-call email for SNS }
+
+Conditions:
+  HasEmail: !Not [!Equals [!Ref NotifyEmail, ""]]
+
+Resources:
+  Incidents:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: id, AttributeType: S }]
+      KeySchema: [{ AttributeName: id, KeyType: HASH }]
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      SSESpecification: { SSEEnabled: true }
+
+  Topic:
+    Type: AWS::SNS::Topic
+    Properties: { DisplayName: Nightshift }
+
+  EmailSub:
+    Type: AWS::SNS::Subscription
+    Condition: HasEmail
+    Properties: { TopicArn: !Ref Topic, Protocol: email, Endpoint: !Ref NotifyEmail }
+
+  TriageRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nightshift-triage
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{ Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: sts:AssumeRole }]
+      ManagedPolicyArns: [arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole]
+      Policies:
+        - PolicyName: nightshift
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - { Effect: Allow, Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream, bedrock:Converse, bedrock:ConverseStream], Resource: "*" }
+              - { Effect: Allow, Action: [dynamodb:PutItem, dynamodb:GetItem, dynamodb:Scan], Resource: !GetAtt Incidents.Arn }
+              - { Effect: Allow, Action: sns:Publish, Resource: !Ref Topic }
+              - { Effect: Allow, Action: sts:AssumeRole, Resource: "arn:aws:iam::*:role/nightshift-readonly" }
+              # same read-only set for investigating this account itself
+              - Effect: Allow
+                Action: [cloudwatch:DescribeAlarms, cloudwatch:DescribeAlarmHistory, cloudwatch:GetMetricStatistics, cloudtrail:LookupEvents,
+                         logs:FilterLogEvents, logs:DescribeLogGroups, lambda:GetFunctionConfiguration, lambda:GetFunctionConcurrency,
+                         ec2:DescribeInstances, rds:DescribeDBInstances]
+                Resource: "*"
+
+  TriageFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: nightshift-triage
+      Runtime: python3.12
+      Architectures: [arm64]
+      Handler: nightshift.handler.lambda_handler
+      Code: { S3Bucket: !Ref CodeBucket, S3Key: !Ref CodeKey }
+      Role: !GetAtt TriageRole.Arn
+      Timeout: 300
+      MemorySize: 512
+      ReservedConcurrentExecutions: 5     # an alarm storm can't run up an unbounded Bedrock bill
+      Environment:
+        Variables:
+          NIGHTSHIFT_TABLE: !Ref Incidents
+          NIGHTSHIFT_TOPIC_ARN: !Ref Topic
+          NIGHTSHIFT_MODEL: !Ref ModelId
+          NIGHTSHIFT_ACCOUNTS_JSON: !Ref AccountsJson
+
+  AlarmRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: Every CloudWatch alarm entering ALARM → Nightshift
+      EventPattern:
+        source: [aws.cloudwatch]
+        detail-type: [CloudWatch Alarm State Change]
+        detail: { state: { value: [ALARM] } }
+      Targets: [{ Arn: !GetAtt TriageFunction.Arn, Id: nightshift }]
+
+  AllowEvents:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref TriageFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt AlarmRule.Arn
+
+Outputs:
+  Table: { Value: !Ref Incidents }
+  TopicArn: { Value: !Ref Topic }
+  Function: { Value: !Ref TriageFunction }

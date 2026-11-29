@@ -1,0 +1,50 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Nightshift read-only investigation role. Deploy this in every managed (customer) account, e.g. as a
+  CloudFormation StackSet across an AWS Organization. Nightshift can only READ alarms, metrics, CloudTrail
+  events, logs and resource configuration. It has no permission to change anything.
+
+Parameters:
+  NightshiftAccountId:
+    Type: String
+    Description: The MSP account where Nightshift runs
+  ExternalId:
+    Type: String
+    NoEcho: true
+    Description: Shared secret that prevents confused-deputy access (one per customer)
+
+Resources:
+  NightshiftReadOnly:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nightshift-readonly
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { AWS: !Sub "arn:aws:iam::${NightshiftAccountId}:role/nightshift-triage" }
+            Action: sts:AssumeRole
+            Condition: { StringEquals: { "sts:ExternalId": !Ref ExternalId } }
+      Policies:
+        - PolicyName: investigate
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - cloudwatch:DescribeAlarms
+                  - cloudwatch:DescribeAlarmHistory
+                  - cloudwatch:GetMetricStatistics
+                  - cloudtrail:LookupEvents
+                  - logs:FilterLogEvents
+                  - logs:DescribeLogGroups
+                  - lambda:GetFunctionConfiguration
+                  - lambda:GetFunctionConcurrency
+                  - ec2:DescribeInstances
+                  - rds:DescribeDBInstances
+                Resource: "*"
+
+Outputs:
+  RoleArn:
+    Value: !GetAtt NightshiftReadOnly.Arn
