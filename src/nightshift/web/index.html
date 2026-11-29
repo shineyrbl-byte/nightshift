@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightshift: AI on-call for AWS</title>
+<style>
+  :root { --bg:#0b1020; --panel:#121933; --line:#243058; --ink:#e8ecff; --muted:#93a0cf; --accent:#8ab4ff; --ok:#46d39a; --warn:#f4c15d; --bad:#ff6b7a; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(1200px 600px at 80% -10%, #1d2a5c 0, var(--bg) 60%); color:var(--ink); font:15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; min-height:100vh; }
+  header { display:flex; align-items:center; gap:14px; padding:14px 22px; border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:1.2rem; } header p { margin:0; color:var(--muted); font-size:.9rem; }
+  main { display:grid; grid-template-columns: 340px minmax(0,1fr); gap:16px; padding:16px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  h2 { margin:0 0 10px; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  button { font:inherit; font-weight:650; color:var(--ink); background:#1b2550; border:1px solid var(--line); border-radius:10px; padding:9px 12px; cursor:pointer; text-align:left; width:100%; }
+  button:hover { border-color:var(--accent); } button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .sc small { display:block; color:var(--muted); font-weight:400; }
+  .list { display:grid; gap:8px; }
+  .inc { padding:9px 11px; border-radius:10px; border:1px solid var(--line); cursor:pointer; }
+  .inc:hover, .inc.sel { border-color:var(--accent); background:#18214a; }
+  .inc .t { font-weight:650; } .inc .m { color:var(--muted); font-size:.82rem; }
+  .sev { display:inline-block; font-size:.75rem; font-weight:800; padding:2px 8px; border-radius:999px; margin-right:6px; }
+  .SEV1 { background:#4a1220; color:#ff9aa5; } .SEV2 { background:#47300f; color:#ffd27a; } .SEV3 { background:#203a5c; color:#9fc8ff; } .SEV4 { background:#183a2b; color:#8be3b8; }
+  .report h3 { margin:6px 0 4px; font-size:1.35rem; }
+  .cause { font-size:1.05rem; background:#0e1530; border-left:4px solid var(--accent); padding:10px 12px; border-radius:8px; margin:10px 0; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  ul { margin:6px 0; padding-left:1.1rem; } li { margin:4px 0; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.85rem; }
+  pre { background:#0a0f24; border:1px solid var(--line); border-radius:8px; padding:8px 10px; white-space:pre-wrap; margin:4px 0 0; }
+  .risk { font-size:.72rem; font-weight:800; padding:1px 7px; border-radius:999px; margin-left:6px; }
+  .read-only { background:#183a2b; color:#8be3b8; } .low { background:#203a5c; color:#9fc8ff; } .needs-approval { background:#47300f; color:#ffd27a; }
+  .step { border-left:2px solid var(--line); padding:4px 0 8px 12px; margin-left:6px; position:relative; }
+  .step::before { content:""; position:absolute; left:-6px; top:10px; width:10px; height:10px; border-radius:50%; background:var(--accent); }
+  .step b { color:var(--accent); } .step .args { color:var(--muted); font-size:.82rem; }
+  details summary { cursor:pointer; color:var(--muted); font-size:.82rem; }
+  .muted { color:var(--muted); } .ok { color:var(--ok); } .bad { color:var(--bad); }
+  .kpis { display:flex; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:.85rem; margin-top:6px; }
+  .kpis b { color:var(--ink); }
+  .spinner { display:inline-block; width:14px; height:14px; border:2px solid var(--muted); border-top-color:transparent; border-radius:50%; animation:spin 1s linear infinite; vertical-align:-2px; margin-right:6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .customer { background:#0e2a22; border:1px solid #1f5a44; border-radius:10px; padding:10px 12px; }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; } .grid2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div style="font-size:1.6rem">🌙</div>
+  <div><h1>Nightshift</h1><p>AI on-call engineer for AWS accounts · Strands agent on Amazon Bedrock · read-only by design</p></div>
+</header>
+<main>
+  <section style="display:grid;gap:16px;align-content:start">
+    <div class="panel">
+      <h2>Simulate an incident</h2>
+      <p class="muted" style="margin:0 0 10px;font-size:.85rem">Replays recorded evidence from a customer account through the live agent.</p>
+      <div class="list" id="scenarios"></div>
+    </div>
+    <div class="panel">
+      <h2>Incidents</h2>
+      <div class="list" id="incidents"><p class="muted">None yet.</p></div>
+    </div>
+  </section>
+  <section class="panel report" id="report" aria-live="polite">
+    <p class="muted">Pick an incident, or simulate one. The agent reads the alarm, metrics, CloudTrail and logs, then writes a triage report with its evidence.</p>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+let selected = null, poll = null;
+
+async function loadScenarios() {
+  const r = await (await fetch('/api/scenarios')).json();
+  $('scenarios').innerHTML = r.scenarios.map((s) => `<button class="sc" data-s="${s.name}">${esc(s.title)}<small>${esc(s.customer)} · ${esc(s.account)}</small></button>`).join('');
+  $('scenarios').querySelectorAll('[data-s]').forEach((b) => b.onclick = async () => {
+    const r = await (await fetch('/api/triage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenario: b.dataset.s }) })).json();
+    selected = r.id; await loadIncidents(); show(r.id);
+  });
+}
+
+async function loadIncidents() {
+  const r = await (await fetch('/api/incidents')).json();
+  if (!r.incidents.length) return;
+  $('incidents').innerHTML = r.incidents.map((i) => `<div class="inc ${i.id === selected ? 'sel' : ''}" data-i="${i.id}" tabindex="0">
+    <div class="t">${i.severity ? `<span class="sev ${i.severity}">${i.severity}</span>` : ''}${esc(i.title)}</div>
+    <div class="m">${esc(i.account || '')} · ${i.status === 'investigating' ? '<span class="spinner"></span>investigating' : esc(i.status)} · ${esc(i.created)}</div></div>`).join('');
+  $('incidents').querySelectorAll('[data-i]').forEach((d) => { d.onclick = () => show(d.dataset.i); d.onkeydown = (e) => e.key === 'Enter' && show(d.dataset.i); });
+}
+
+async function show(id) {
+  selected = id; clearTimeout(poll);
+  const i = await (await fetch('/api/incidents/' + id)).json();
+  loadIncidents();
+  if (i.status === 'investigating') {
+    $('report').innerHTML = `<h2>Investigating</h2><h3><span class="spinner"></span>${esc(i.account || '')}</h3><pre>${esc(i.alert)}</pre><p class="muted">The agent is gathering evidence…</p>`;
+    poll = setTimeout(() => show(id), 2500); return;
+  }
+  if (i.status === 'failed') { $('report').innerHTML = `<h2>Failed</h2><p class="bad">${esc(i.error)}</p><pre>${esc(i.alert)}</pre>`; return; }
+  const r = i.report, sc = i.score;
+  $('report').innerHTML = `
+    <h2>Triage report · ${esc(i.account || '')}</h2>
+    <h3><span class="sev ${r.severity}">${r.severity}</span>${esc(r.title)}</h3>
+    <div class="kpis"><span>confidence <b>${Math.round(r.confidence * 100)}%</b></span><span>investigated in <b>${i.seconds}s</b></span>
+      <span><b>${i.trail.length}</b> read-only tool calls</span><span>cost <b>$${i.cost_usd}</b></span><span>model <b>${esc(i.model)}</b></span>
+      ${sc ? `<span>score <b class="${sc.correct_diagnosis ? 'ok' : 'bad'}">${sc.passed}/${sc.total}${sc.correct_diagnosis ? ' ✔ correct diagnosis' : ' ✘'}</b></span>` : ''}</div>
+    <div class="cause">${esc(r.root_cause)}</div>
+    ${r.suspected_change ? `<p>Suspected change: <code>${esc(r.suspected_change.event)}</code> by <code>${esc(r.suspected_change.actor)}</code> at ${esc(r.suspected_change.time)}${r.suspected_change.minutes_before_alarm != null ? ` (${r.suspected_change.minutes_before_alarm} min before the alarm)` : ''}</p>` : '<p class="muted">No triggering change identified.</p>'}
+    <div class="grid2">
+      <div><h2>Evidence</h2><ul>${r.evidence.map((e) => `<li><b>${esc(e.source)}:</b> ${esc(e.detail)}</li>`).join('')}</ul>
+        ${r.ruled_out.length ? `<h2>Ruled out</h2><ul>${r.ruled_out.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        <h2>Blast radius</h2><p>${esc(r.blast_radius)}</p></div>
+      <div><h2>Next steps (for a human to run)</h2><ol>${r.next_steps.map((s) => `<li>${esc(s.action)}<span class="risk ${s.risk}">${s.risk}</span>${s.command ? `<pre>${esc(s.command)}</pre>` : ''}</li>`).join('')}</ol>
+        <h2>Customer update</h2><div class="customer">${esc(r.customer_update)}</div></div>
+    </div>
+    <h2 style="margin-top:16px">How the agent got there</h2>
+    ${i.trail.map((s, k) => `<div class="step"><b>${k + 1}. ${esc(s.tool)}</b> <span class="args">${esc(JSON.stringify(s.args))} · ${s.ms} ms</span>
+      <details><summary>result</summary><pre>${esc(JSON.stringify(s.result, null, 1)).slice(0, 4000)}</pre></details></div>`).join('')}`;
+}
+
+loadScenarios(); loadIncidents(); setInterval(loadIncidents, 5000);
+</script>
+</body>
+</html>
