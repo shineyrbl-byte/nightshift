@@ -1,0 +1,2911 @@
+{
+ "name": "concurrency-throttle",
+ "title": "Patient portal 5xx during the morning ramp",
+ "now": "2026-11-26T09:14:00Z",
+ "accounts": [
+  {
+   "id": "111122223333",
+   "name": "acme-prod",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "444455556666",
+   "name": "acme-staging",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "777788889999",
+   "name": "globex-prod",
+   "customer": "Globex Health",
+   "region": "eu-west-1"
+  }
+ ],
+ "alert": "CloudWatch alarm 'patient-portal-5xx' is in ALARM in account 777788889999 (globex-prod, Globex Health): Threshold Crossed: 1 datapoint [118.0] was >= 25.0.",
+ "evidence": {
+  "111122223333": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  },
+  "444455556666": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  },
+  "777788889999": {
+   "alarms": {
+    "patient-portal-5xx": {
+     "name": "patient-portal-5xx",
+     "state": "ALARM",
+     "namespace": "AWS/ApiGateway",
+     "metric": "5XXError",
+     "dimensions": {
+      "ApiName": "patient-portal"
+     },
+     "threshold": 25,
+     "comparison": "GreaterThanOrEqualToThreshold",
+     "period_seconds": 300,
+     "state_changed": "2026-11-26T09:10:00Z",
+     "reason": "Threshold Crossed: 1 datapoint [118.0] was >= 25.0",
+     "history": []
+    }
+   },
+   "metrics": [
+    {
+     "namespace": "AWS/ApiGateway",
+     "metric": "5XXError",
+     "dimensions": {
+      "ApiName": "patient-portal"
+     },
+     "stat": "Sum",
+     "period_minutes": 5,
+     "threshold": 25,
+     "points": [
+      [
+       "06:14",
+       0.62
+      ],
+      [
+       "06:19",
+       0.74
+      ],
+      [
+       "06:24",
+       0.8
+      ],
+      [
+       "06:29",
+       0.94
+      ],
+      [
+       "06:34",
+       0.74
+      ],
+      [
+       "06:39",
+       0.92
+      ],
+      [
+       "06:44",
+       0.03
+      ],
+      [
+       "06:49",
+       0.47
+      ],
+      [
+       "06:54",
+       0.94
+      ],
+      [
+       "06:59",
+       0.65
+      ],
+      [
+       "07:04",
+       0.9
+      ],
+      [
+       "07:09",
+       0.11
+      ],
+      [
+       "07:14",
+       0.47
+      ],
+      [
+       "07:19",
+       0.25
+      ],
+      [
+       "07:24",
+       0.54
+      ],
+      [
+       "07:29",
+       0.57
+      ],
+      [
+       "07:34",
+       0.01
+      ],
+      [
+       "07:39",
+       0.22
+      ],
+      [
+       "07:44",
+       0.28
+      ],
+      [
+       "07:49",
+       0.92
+      ],
+      [
+       "07:54",
+       0.77
+      ],
+      [
+       "07:59",
+       0.16
+      ],
+      [
+       "08:04",
+       0.8
+      ],
+      [
+       "08:09",
+       0.14
+      ],
+      [
+       "08:14",
+       0.62
+      ],
+      [
+       "08:19",
+       0.13
+      ],
+      [
+       "08:24",
+       0.0
+      ],
+      [
+       "08:29",
+       0.87
+      ],
+      [
+       "08:34",
+       0.21
+      ],
+      [
+       "08:39",
+       0.22
+      ],
+      [
+       "08:44",
+       0.98
+      ],
+      [
+       "08:49",
+       0.87
+      ],
+      [
+       "08:54",
+       0.29
+      ],
+      [
+       "08:59",
+       28.23
+      ],
+      [
+       "09:04",
+       64.78
+      ],
+      [
+       "09:09",
+       112.56
+      ],
+      [
+       "09:14",
+       148.1
+      ]
+     ]
+    },
+    {
+     "namespace": "AWS/ApiGateway",
+     "metric": "Count",
+     "dimensions": {
+      "ApiName": "patient-portal"
+     },
+     "stat": "Sum",
+     "period_minutes": 5,
+     "points": [
+      [
+       "06:14",
+       323.8
+      ],
+      [
+       "06:19",
+       344.66
+      ],
+      [
+       "06:24",
+       354.55
+      ],
+      [
+       "06:29",
+       367.85
+      ],
+      [
+       "06:34",
+       380.01
+      ],
+      [
+       "06:39",
+       419.88
+      ],
+      [
+       "06:44",
+       434.11
+      ],
+      [
+       "06:49",
+       462.79
+      ],
+      [
+       "06:54",
+       471.19
+      ],
+      [
+       "06:59",
+       503.1
+      ],
+      [
+       "07:04",
+       508.18
+      ],
+      [
+       "07:09",
+       544.06
+      ],
+      [
+       "07:14",
+       561.89
+      ],
+      [
+       "07:19",
+       572.42
+      ],
+      [
+       "07:24",
+       596.15
+      ],
+      [
+       "07:29",
+       620.46
+      ],
+      [
+       "07:34",
+       625.79
+      ],
+      [
+       "07:39",
+       656.61
+      ],
+      [
+       "07:44",
+       684.15
+      ],
+      [
+       "07:49",
+       687.97
+      ],
+      [
+       "07:54",
+       724.1
+      ],
+      [
+       "07:59",
+       740.57
+      ],
+      [
+       "08:04",
+       765.33
+      ],
+      [
+       "08:09",
+       770.07
+      ],
+      [
+       "08:14",
+       782.79
+      ],
+      [
+       "08:19",
+       824.01
+      ],
+      [
+       "08:24",
+       844.14
+      ],
+      [
+       "08:29",
+       853.36
+      ],
+      [
+       "08:34",
+       862.81
+      ],
+      [
+       "08:39",
+       885.91
+      ],
+      [
+       "08:44",
+       919.05
+      ],
+      [
+       "08:49",
+       928.74
+      ],
+      [
+       "08:54",
+       968.54
+      ],
+      [
+       "08:59",
+       977.66
+      ],
+      [
+       "09:04",
+       986.03
+      ],
+      [
+       "09:09",
+       1019.66
+      ],
+      [
+       "09:14",
+       1030.81
+      ]
+     ]
+    },
+    {
+     "namespace": "AWS/Lambda",
+     "metric": "Throttles",
+     "dimensions": {
+      "FunctionName": "appointments-api"
+     },
+     "stat": "Sum",
+     "period_minutes": 5,
+     "points": [
+      [
+       "06:14",
+       0.0
+      ],
+      [
+       "06:19",
+       0.0
+      ],
+      [
+       "06:24",
+       0.0
+      ],
+      [
+       "06:29",
+       0.0
+      ],
+      [
+       "06:34",
+       0.0
+      ],
+      [
+       "06:39",
+       0.0
+      ],
+      [
+       "06:44",
+       0.0
+      ],
+      [
+       "06:49",
+       0.0
+      ],
+      [
+       "06:54",
+       0.0
+      ],
+      [
+       "06:59",
+       0.0
+      ],
+      [
+       "07:04",
+       0.0
+      ],
+      [
+       "07:09",
+       0.0
+      ],
+      [
+       "07:14",
+       0.0
+      ],
+      [
+       "07:19",
+       0.0
+      ],
+      [
+       "07:24",
+       0.0
+      ],
+      [
+       "07:29",
+       0.0
+      ],
+      [
+       "07:34",
+       0.0
+      ],
+      [
+       "07:39",
+       0.0
+      ],
+      [
+       "07:44",
+       0.0
+      ],
+      [
+       "07:49",
+       0.0
+      ],
+      [
+       "07:54",
+       0.0
+      ],
+      [
+       "07:59",
+       0.0
+      ],
+      [
+       "08:04",
+       0.0
+      ],
+      [
+       "08:09",
+       0.0
+      ],
+      [
+       "08:14",
+       0.0
+      ],
+      [
+       "08:19",
+       0.0
+      ],
+      [
+       "08:24",
+       0.0
+      ],
+      [
+       "08:29",
+       0.0
+      ],
+      [
+       "08:34",
+       0.0
+      ],
+      [
+       "08:39",
+       0.0
+      ],
+      [
+       "08:44",
+       0.0
+      ],
+      [
+       "08:49",
+       0.0
+      ],
+      [
+       "08:54",
+       0.0
+      ],
+      [
+       "08:59",
+       14.83
+      ],
+      [
+       "09:04",
+       56.72
+      ],
+      [
+       "09:09",
+       110.72
+      ],
+      [
+       "09:14",
+       145.3
+      ]
+     ]
+    },
+    {
+     "namespace": "AWS/Lambda",
+     "metric": "Errors",
+     "dimensions": {
+      "FunctionName": "appointments-api"
+     },
+     "stat": "Sum",
+     "period_minutes": 5,
+     "points": [
+      [
+       "06:14",
+       0.0
+      ],
+      [
+       "06:19",
+       1
+      ],
+      [
+       "06:24",
+       0.0
+      ],
+      [
+       "06:29",
+       0.0
+      ],
+      [
+       "06:34",
+       0.0
+      ],
+      [
+       "06:39",
+       0.0
+      ],
+      [
+       "06:44",
+       1
+      ],
+      [
+       "06:49",
+       0.0
+      ],
+      [
+       "06:54",
+       0.0
+      ],
+      [
+       "06:59",
+       0.0
+      ],
+      [
+       "07:04",
+       0.0
+      ],
+      [
+       "07:09",
+       0.0
+      ],
+      [
+       "07:14",
+       0.0
+      ],
+      [
+       "07:19",
+       1
+      ],
+      [
+       "07:24",
+       0.0
+      ],
+      [
+       "07:29",
+       0.0
+      ],
+      [
+       "07:34",
+       0.0
+      ],
+      [
+       "07:39",
+       0.0
+      ],
+      [
+       "07:44",
+       0.0
+      ],
+      [
+       "07:49",
+       1
+      ],
+      [
+       "07:54",
+       0.0
+      ],
+      [
+       "07:59",
+       0.0
+      ],
+      [
+       "08:04",
+       0.0
+      ],
+      [
+       "08:09",
+       1
+      ],
+      [
+       "08:14",
+       0.0
+      ],
+      [
+       "08:19",
+       0.0
+      ],
+      [
+       "08:24",
+       0.0
+      ],
+      [
+       "08:29",
+       0.0
+      ],
+      [
+       "08:34",
+       0.0
+      ],
+      [
+       "08:39",
+       0.0
+      ],
+      [
+       "08:44",
+       0.0
+      ],
+      [
+       "08:49",
+       0.0
+      ],
+      [
+       "08:54",
+       1
+      ],
+      [
+       "08:59",
+       0.0
+      ],
+      [
+       "09:04",
+       0.0
+      ],
+      [
+       "09:09",
+       0.0
+      ],
+      [
+       "09:14",
+       1
+      ]
+     ]
+    },
+    {
+     "namespace": "AWS/Lambda",
+     "metric": "ConcurrentExecutions",
+     "dimensions": {
+      "FunctionName": "appointments-api"
+     },
+     "stat": "Maximum",
+     "period_minutes": 5,
+     "points": [
+      [
+       "06:14",
+       2.0
+      ],
+      [
+       "06:19",
+       2.17
+      ],
+      [
+       "06:24",
+       2.33
+      ],
+      [
+       "06:29",
+       2.5
+      ],
+      [
+       "06:34",
+       2.67
+      ],
+      [
+       "06:39",
+       2.83
+      ],
+      [
+       "06:44",
+       3.0
+      ],
+      [
+       "06:49",
+       3.17
+      ],
+      [
+       "06:54",
+       3.33
+      ],
+      [
+       "06:59",
+       3.5
+      ],
+      [
+       "07:04",
+       3.67
+      ],
+      [
+       "07:09",
+       3.83
+      ],
+      [
+       "07:14",
+       4.0
+      ],
+      [
+       "07:19",
+       4.17
+      ],
+      [
+       "07:24",
+       4.33
+      ],
+      [
+       "07:29",
+       4.5
+      ],
+      [
+       "07:34",
+       4.67
+      ],
+      [
+       "07:39",
+       4.83
+      ],
+      [
+       "07:44",
+       5.0
+      ],
+      [
+       "07:49",
+       5.17
+      ],
+      [
+       "07:54",
+       5.33
+      ],
+      [
+       "07:59",
+       5.5
+      ],
+      [
+       "08:04",
+       5
+      ],
+      [
+       "08:09",
+       5
+      ],
+      [
+       "08:14",
+       5
+      ],
+      [
+       "08:19",
+       5
+      ],
+      [
+       "08:24",
+       5
+      ],
+      [
+       "08:29",
+       5
+      ],
+      [
+       "08:34",
+       5
+      ],
+      [
+       "08:39",
+       5
+      ],
+      [
+       "08:44",
+       5
+      ],
+      [
+       "08:49",
+       5
+      ],
+      [
+       "08:54",
+       5
+      ],
+      [
+       "08:59",
+       5
+      ],
+      [
+       "09:04",
+       5
+      ],
+      [
+       "09:09",
+       5
+      ],
+      [
+       "09:14",
+       5
+      ]
+     ]
+    }
+   ],
+   "cloudtrail": [
+    {
+     "id": "a1f0-noise-1",
+     "time": "2026-11-26T07:39:00Z",
+     "event": "TagResource",
+     "source": "lambda.amazonaws.com",
+     "actor": "arn:aws:iam::777788889999:user/finops-tagger",
+     "resources": [
+      "billing-report"
+     ],
+     "request": {
+      "tags": {
+       "cost-center": "cc-114"
+      }
+     }
+    },
+    {
+     "id": "a1f0-noise-2",
+     "time": "2026-11-26T08:13:00Z",
+     "event": "PutRetentionPolicy",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:iam::777788889999:role/platform-automation",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": {
+      "retentionInDays": 30
+     }
+    },
+    {
+     "id": "a1f0-noise-3",
+     "time": "2026-11-26T09:02:00Z",
+     "event": "CreateLogStream",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:sts::777788889999:assumed-role/lambda-exec/billing-report",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": null
+    },
+    {
+     "id": "e41b-77aa-4c0d-b9de-2f6f2a1c9b02",
+     "time": "2026-11-26T08:02:00Z",
+     "event": "PutFunctionConcurrency20171031",
+     "source": "lambda.amazonaws.com",
+     "actor": "arn:aws:iam::777788889999:user/j.okafor",
+     "resources": [
+      "appointments-api"
+     ],
+     "request": {
+      "functionName": "appointments-api",
+      "reservedConcurrentExecutions": 5
+     }
+    },
+    {
+     "id": "e41b-red-herring",
+     "time": "2026-11-26T09:05:00Z",
+     "event": "UpdateFunctionCode20150331v2",
+     "source": "lambda.amazonaws.com",
+     "actor": "arn:aws:sts::777788889999:assumed-role/gitlab-ci/release",
+     "resources": [
+      "reports-worker"
+     ],
+     "request": {
+      "functionName": "reports-worker",
+      "s3Key": "reports-worker/1.8.2.zip"
+     }
+    },
+    {
+     "id": "e41b-noise-5",
+     "time": "2026-11-26T08:34:00Z",
+     "event": "ConsoleLogin",
+     "source": "signin.amazonaws.com",
+     "actor": "arn:aws:iam::777788889999:user/j.okafor",
+     "resources": [],
+     "request": null
+    }
+   ],
+   "logs": {
+    "API-Gateway-Execution-Logs_patient-portal/prod": [
+     {
+      "timestamp": "07:14:00",
+      "message": "(req-1000) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:16:51",
+      "message": "(req-1037) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:19:42",
+      "message": "(req-1074) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:22:33",
+      "message": "(req-1111) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:25:24",
+      "message": "(req-1148) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:28:15",
+      "message": "(req-1185) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:31:06",
+      "message": "(req-1222) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:33:57",
+      "message": "(req-1259) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:36:48",
+      "message": "(req-1296) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:39:39",
+      "message": "(req-1333) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:42:30",
+      "message": "(req-1370) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:45:21",
+      "message": "(req-1407) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:48:12",
+      "message": "(req-1444) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:51:03",
+      "message": "(req-1481) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:53:54",
+      "message": "(req-1518) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:56:45",
+      "message": "(req-1555) Method completed with status: 200"
+     },
+     {
+      "timestamp": "07:59:36",
+      "message": "(req-1592) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:02:27",
+      "message": "(req-1629) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:05:18",
+      "message": "(req-1666) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:08:09",
+      "message": "(req-1703) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:11:00",
+      "message": "(req-1740) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:13:51",
+      "message": "(req-1777) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:16:42",
+      "message": "(req-1814) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:19:33",
+      "message": "(req-1851) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:22:24",
+      "message": "(req-1888) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:25:15",
+      "message": "(req-1925) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:28:06",
+      "message": "(req-1962) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:30:57",
+      "message": "(req-1999) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:33:48",
+      "message": "(req-2036) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:36:39",
+      "message": "(req-2073) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:39:30",
+      "message": "(req-2110) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:42:21",
+      "message": "(req-2147) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:45:12",
+      "message": "(req-2184) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:48:03",
+      "message": "(req-2221) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:50:54",
+      "message": "(req-2258) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:53:45",
+      "message": "(req-2295) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:56:36",
+      "message": "(req-2332) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:59:00",
+      "message": "(req-1000) Lambda invocation failed with status: 429. Lambda request id: abc1000"
+     },
+     {
+      "timestamp": "08:59:00",
+      "message": "(req-1000) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:04",
+      "message": "(req-1037) Lambda invocation failed with status: 429. Lambda request id: abc1037"
+     },
+     {
+      "timestamp": "08:59:04",
+      "message": "(req-1037) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:09",
+      "message": "(req-1074) Lambda invocation failed with status: 429. Lambda request id: abc1074"
+     },
+     {
+      "timestamp": "08:59:09",
+      "message": "(req-1074) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:13",
+      "message": "(req-1111) Lambda invocation failed with status: 429. Lambda request id: abc1111"
+     },
+     {
+      "timestamp": "08:59:13",
+      "message": "(req-1111) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:18",
+      "message": "(req-1148) Lambda invocation failed with status: 429. Lambda request id: abc1148"
+     },
+     {
+      "timestamp": "08:59:18",
+      "message": "(req-1148) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:22",
+      "message": "(req-1185) Lambda invocation failed with status: 429. Lambda request id: abc1185"
+     },
+     {
+      "timestamp": "08:59:22",
+      "message": "(req-1185) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:27",
+      "message": "(req-1222) Lambda invocation failed with status: 429. Lambda request id: abc1222"
+     },
+     {
+      "timestamp": "08:59:27",
+      "message": "(req-1222) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:27",
+      "message": "(req-2369) Method completed with status: 200"
+     },
+     {
+      "timestamp": "08:59:31",
+      "message": "(req-1259) Lambda invocation failed with status: 429. Lambda request id: abc1259"
+     },
+     {
+      "timestamp": "08:59:31",
+      "message": "(req-1259) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:36",
+      "message": "(req-1296) Lambda invocation failed with status: 429. Lambda request id: abc1296"
+     },
+     {
+      "timestamp": "08:59:36",
+      "message": "(req-1296) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:40",
+      "message": "(req-1333) Lambda invocation failed with status: 429. Lambda request id: abc1333"
+     },
+     {
+      "timestamp": "08:59:40",
+      "message": "(req-1333) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:45",
+      "message": "(req-1370) Lambda invocation failed with status: 429. Lambda request id: abc1370"
+     },
+     {
+      "timestamp": "08:59:45",
+      "message": "(req-1370) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:49",
+      "message": "(req-1407) Lambda invocation failed with status: 429. Lambda request id: abc1407"
+     },
+     {
+      "timestamp": "08:59:50",
+      "message": "(req-1407) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:54",
+      "message": "(req-1444) Lambda invocation failed with status: 429. Lambda request id: abc1444"
+     },
+     {
+      "timestamp": "08:59:54",
+      "message": "(req-1444) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "08:59:58",
+      "message": "(req-1481) Lambda invocation failed with status: 429. Lambda request id: abc1481"
+     },
+     {
+      "timestamp": "08:59:59",
+      "message": "(req-1481) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:03",
+      "message": "(req-1518) Lambda invocation failed with status: 429. Lambda request id: abc1518"
+     },
+     {
+      "timestamp": "09:00:03",
+      "message": "(req-1518) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:07",
+      "message": "(req-1555) Lambda invocation failed with status: 429. Lambda request id: abc1555"
+     },
+     {
+      "timestamp": "09:00:08",
+      "message": "(req-1555) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:12",
+      "message": "(req-1592) Lambda invocation failed with status: 429. Lambda request id: abc1592"
+     },
+     {
+      "timestamp": "09:00:12",
+      "message": "(req-1592) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:16",
+      "message": "(req-1629) Lambda invocation failed with status: 429. Lambda request id: abc1629"
+     },
+     {
+      "timestamp": "09:00:17",
+      "message": "(req-1629) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:21",
+      "message": "(req-1666) Lambda invocation failed with status: 429. Lambda request id: abc1666"
+     },
+     {
+      "timestamp": "09:00:21",
+      "message": "(req-1666) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:25",
+      "message": "(req-1703) Lambda invocation failed with status: 429. Lambda request id: abc1703"
+     },
+     {
+      "timestamp": "09:00:26",
+      "message": "(req-1703) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:30",
+      "message": "(req-1740) Lambda invocation failed with status: 429. Lambda request id: abc1740"
+     },
+     {
+      "timestamp": "09:00:30",
+      "message": "(req-1740) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:34",
+      "message": "(req-1777) Lambda invocation failed with status: 429. Lambda request id: abc1777"
+     },
+     {
+      "timestamp": "09:00:35",
+      "message": "(req-1777) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:39",
+      "message": "(req-1814) Lambda invocation failed with status: 429. Lambda request id: abc1814"
+     },
+     {
+      "timestamp": "09:00:40",
+      "message": "(req-1814) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:43",
+      "message": "(req-1851) Lambda invocation failed with status: 429. Lambda request id: abc1851"
+     },
+     {
+      "timestamp": "09:00:44",
+      "message": "(req-1851) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:48",
+      "message": "(req-1888) Lambda invocation failed with status: 429. Lambda request id: abc1888"
+     },
+     {
+      "timestamp": "09:00:49",
+      "message": "(req-1888) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:52",
+      "message": "(req-1925) Lambda invocation failed with status: 429. Lambda request id: abc1925"
+     },
+     {
+      "timestamp": "09:00:53",
+      "message": "(req-1925) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:00:57",
+      "message": "(req-1962) Lambda invocation failed with status: 429. Lambda request id: abc1962"
+     },
+     {
+      "timestamp": "09:00:58",
+      "message": "(req-1962) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:01",
+      "message": "(req-1999) Lambda invocation failed with status: 429. Lambda request id: abc1999"
+     },
+     {
+      "timestamp": "09:01:02",
+      "message": "(req-1999) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:06",
+      "message": "(req-2036) Lambda invocation failed with status: 429. Lambda request id: abc2036"
+     },
+     {
+      "timestamp": "09:01:07",
+      "message": "(req-2036) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:10",
+      "message": "(req-2073) Lambda invocation failed with status: 429. Lambda request id: abc2073"
+     },
+     {
+      "timestamp": "09:01:11",
+      "message": "(req-2073) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:15",
+      "message": "(req-2110) Lambda invocation failed with status: 429. Lambda request id: abc2110"
+     },
+     {
+      "timestamp": "09:01:16",
+      "message": "(req-2110) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:19",
+      "message": "(req-2147) Lambda invocation failed with status: 429. Lambda request id: abc2147"
+     },
+     {
+      "timestamp": "09:01:20",
+      "message": "(req-2147) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:24",
+      "message": "(req-2184) Lambda invocation failed with status: 429. Lambda request id: abc2184"
+     },
+     {
+      "timestamp": "09:01:25",
+      "message": "(req-2184) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:28",
+      "message": "(req-2221) Lambda invocation failed with status: 429. Lambda request id: abc2221"
+     },
+     {
+      "timestamp": "09:01:30",
+      "message": "(req-2221) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:33",
+      "message": "(req-2258) Lambda invocation failed with status: 429. Lambda request id: abc2258"
+     },
+     {
+      "timestamp": "09:01:34",
+      "message": "(req-2258) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:37",
+      "message": "(req-2295) Lambda invocation failed with status: 429. Lambda request id: abc2295"
+     },
+     {
+      "timestamp": "09:01:39",
+      "message": "(req-2295) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:42",
+      "message": "(req-2332) Lambda invocation failed with status: 429. Lambda request id: abc2332"
+     },
+     {
+      "timestamp": "09:01:43",
+      "message": "(req-2332) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:46",
+      "message": "(req-2369) Lambda invocation failed with status: 429. Lambda request id: abc2369"
+     },
+     {
+      "timestamp": "09:01:48",
+      "message": "(req-2369) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:51",
+      "message": "(req-2406) Lambda invocation failed with status: 429. Lambda request id: abc2406"
+     },
+     {
+      "timestamp": "09:01:52",
+      "message": "(req-2406) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:01:55",
+      "message": "(req-2443) Lambda invocation failed with status: 429. Lambda request id: abc2443"
+     },
+     {
+      "timestamp": "09:01:57",
+      "message": "(req-2443) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:00",
+      "message": "(req-2480) Lambda invocation failed with status: 429. Lambda request id: abc2480"
+     },
+     {
+      "timestamp": "09:02:01",
+      "message": "(req-2480) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:04",
+      "message": "(req-2517) Lambda invocation failed with status: 429. Lambda request id: abc2517"
+     },
+     {
+      "timestamp": "09:02:06",
+      "message": "(req-2517) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:09",
+      "message": "(req-2554) Lambda invocation failed with status: 429. Lambda request id: abc2554"
+     },
+     {
+      "timestamp": "09:02:11",
+      "message": "(req-2554) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:13",
+      "message": "(req-2591) Lambda invocation failed with status: 429. Lambda request id: abc2591"
+     },
+     {
+      "timestamp": "09:02:15",
+      "message": "(req-2591) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:18",
+      "message": "(req-2628) Lambda invocation failed with status: 429. Lambda request id: abc2628"
+     },
+     {
+      "timestamp": "09:02:18",
+      "message": "(req-2406) Method completed with status: 200"
+     },
+     {
+      "timestamp": "09:02:20",
+      "message": "(req-2628) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:22",
+      "message": "(req-2665) Lambda invocation failed with status: 429. Lambda request id: abc2665"
+     },
+     {
+      "timestamp": "09:02:24",
+      "message": "(req-2665) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:27",
+      "message": "(req-2702) Lambda invocation failed with status: 429. Lambda request id: abc2702"
+     },
+     {
+      "timestamp": "09:02:29",
+      "message": "(req-2702) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:31",
+      "message": "(req-2739) Lambda invocation failed with status: 429. Lambda request id: abc2739"
+     },
+     {
+      "timestamp": "09:02:33",
+      "message": "(req-2739) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:36",
+      "message": "(req-2776) Lambda invocation failed with status: 429. Lambda request id: abc2776"
+     },
+     {
+      "timestamp": "09:02:38",
+      "message": "(req-2776) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:40",
+      "message": "(req-2813) Lambda invocation failed with status: 429. Lambda request id: abc2813"
+     },
+     {
+      "timestamp": "09:02:42",
+      "message": "(req-2813) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:45",
+      "message": "(req-2850) Lambda invocation failed with status: 429. Lambda request id: abc2850"
+     },
+     {
+      "timestamp": "09:02:47",
+      "message": "(req-2850) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:49",
+      "message": "(req-2887) Lambda invocation failed with status: 429. Lambda request id: abc2887"
+     },
+     {
+      "timestamp": "09:02:51",
+      "message": "(req-2887) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:54",
+      "message": "(req-2924) Lambda invocation failed with status: 429. Lambda request id: abc2924"
+     },
+     {
+      "timestamp": "09:02:56",
+      "message": "(req-2924) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:02:58",
+      "message": "(req-2961) Lambda invocation failed with status: 429. Lambda request id: abc2961"
+     },
+     {
+      "timestamp": "09:03:01",
+      "message": "(req-2961) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:03",
+      "message": "(req-2998) Lambda invocation failed with status: 429. Lambda request id: abc2998"
+     },
+     {
+      "timestamp": "09:03:05",
+      "message": "(req-2998) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:07",
+      "message": "(req-3035) Lambda invocation failed with status: 429. Lambda request id: abc3035"
+     },
+     {
+      "timestamp": "09:03:10",
+      "message": "(req-3035) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:12",
+      "message": "(req-3072) Lambda invocation failed with status: 429. Lambda request id: abc3072"
+     },
+     {
+      "timestamp": "09:03:14",
+      "message": "(req-3072) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:16",
+      "message": "(req-3109) Lambda invocation failed with status: 429. Lambda request id: abc3109"
+     },
+     {
+      "timestamp": "09:03:19",
+      "message": "(req-3109) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:21",
+      "message": "(req-3146) Lambda invocation failed with status: 429. Lambda request id: abc3146"
+     },
+     {
+      "timestamp": "09:03:23",
+      "message": "(req-3146) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:25",
+      "message": "(req-3183) Lambda invocation failed with status: 429. Lambda request id: abc3183"
+     },
+     {
+      "timestamp": "09:03:28",
+      "message": "(req-3183) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:30",
+      "message": "(req-3220) Lambda invocation failed with status: 429. Lambda request id: abc3220"
+     },
+     {
+      "timestamp": "09:03:32",
+      "message": "(req-3220) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:34",
+      "message": "(req-3257) Lambda invocation failed with status: 429. Lambda request id: abc3257"
+     },
+     {
+      "timestamp": "09:03:37",
+      "message": "(req-3257) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:39",
+      "message": "(req-3294) Lambda invocation failed with status: 429. Lambda request id: abc3294"
+     },
+     {
+      "timestamp": "09:03:41",
+      "message": "(req-3294) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:43",
+      "message": "(req-3331) Lambda invocation failed with status: 429. Lambda request id: abc3331"
+     },
+     {
+      "timestamp": "09:03:46",
+      "message": "(req-3331) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:48",
+      "message": "(req-3368) Lambda invocation failed with status: 429. Lambda request id: abc3368"
+     },
+     {
+      "timestamp": "09:03:51",
+      "message": "(req-3368) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:52",
+      "message": "(req-3405) Lambda invocation failed with status: 429. Lambda request id: abc3405"
+     },
+     {
+      "timestamp": "09:03:55",
+      "message": "(req-3405) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:03:57",
+      "message": "(req-3442) Lambda invocation failed with status: 429. Lambda request id: abc3442"
+     },
+     {
+      "timestamp": "09:04:00",
+      "message": "(req-3442) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:01",
+      "message": "(req-3479) Lambda invocation failed with status: 429. Lambda request id: abc3479"
+     },
+     {
+      "timestamp": "09:04:04",
+      "message": "(req-3479) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:06",
+      "message": "(req-3516) Lambda invocation failed with status: 429. Lambda request id: abc3516"
+     },
+     {
+      "timestamp": "09:04:09",
+      "message": "(req-3516) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:10",
+      "message": "(req-3553) Lambda invocation failed with status: 429. Lambda request id: abc3553"
+     },
+     {
+      "timestamp": "09:04:13",
+      "message": "(req-3553) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:15",
+      "message": "(req-3590) Lambda invocation failed with status: 429. Lambda request id: abc3590"
+     },
+     {
+      "timestamp": "09:04:18",
+      "message": "(req-3590) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:19",
+      "message": "(req-3627) Lambda invocation failed with status: 429. Lambda request id: abc3627"
+     },
+     {
+      "timestamp": "09:04:22",
+      "message": "(req-3627) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:24",
+      "message": "(req-3664) Lambda invocation failed with status: 429. Lambda request id: abc3664"
+     },
+     {
+      "timestamp": "09:04:27",
+      "message": "(req-3664) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:28",
+      "message": "(req-3701) Lambda invocation failed with status: 429. Lambda request id: abc3701"
+     },
+     {
+      "timestamp": "09:04:31",
+      "message": "(req-3701) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:33",
+      "message": "(req-3738) Lambda invocation failed with status: 429. Lambda request id: abc3738"
+     },
+     {
+      "timestamp": "09:04:36",
+      "message": "(req-3738) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:37",
+      "message": "(req-3775) Lambda invocation failed with status: 429. Lambda request id: abc3775"
+     },
+     {
+      "timestamp": "09:04:41",
+      "message": "(req-3775) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:42",
+      "message": "(req-3812) Lambda invocation failed with status: 429. Lambda request id: abc3812"
+     },
+     {
+      "timestamp": "09:04:45",
+      "message": "(req-3812) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:46",
+      "message": "(req-3849) Lambda invocation failed with status: 429. Lambda request id: abc3849"
+     },
+     {
+      "timestamp": "09:04:50",
+      "message": "(req-3849) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:51",
+      "message": "(req-3886) Lambda invocation failed with status: 429. Lambda request id: abc3886"
+     },
+     {
+      "timestamp": "09:04:54",
+      "message": "(req-3886) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:04:55",
+      "message": "(req-3923) Lambda invocation failed with status: 429. Lambda request id: abc3923"
+     },
+     {
+      "timestamp": "09:04:59",
+      "message": "(req-3923) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:00",
+      "message": "(req-3960) Lambda invocation failed with status: 429. Lambda request id: abc3960"
+     },
+     {
+      "timestamp": "09:05:03",
+      "message": "(req-3960) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:04",
+      "message": "(req-3997) Lambda invocation failed with status: 429. Lambda request id: abc3997"
+     },
+     {
+      "timestamp": "09:05:08",
+      "message": "(req-3997) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:09",
+      "message": "(req-4034) Lambda invocation failed with status: 429. Lambda request id: abc4034"
+     },
+     {
+      "timestamp": "09:05:09",
+      "message": "(req-2443) Method completed with status: 200"
+     },
+     {
+      "timestamp": "09:05:12",
+      "message": "(req-4034) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:13",
+      "message": "(req-4071) Lambda invocation failed with status: 429. Lambda request id: abc4071"
+     },
+     {
+      "timestamp": "09:05:17",
+      "message": "(req-4071) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:18",
+      "message": "(req-4108) Lambda invocation failed with status: 429. Lambda request id: abc4108"
+     },
+     {
+      "timestamp": "09:05:22",
+      "message": "(req-4145) Lambda invocation failed with status: 429. Lambda request id: abc4145"
+     },
+     {
+      "timestamp": "09:05:22",
+      "message": "(req-4108) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:26",
+      "message": "(req-4145) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:27",
+      "message": "(req-4182) Lambda invocation failed with status: 429. Lambda request id: abc4182"
+     },
+     {
+      "timestamp": "09:05:31",
+      "message": "(req-4219) Lambda invocation failed with status: 429. Lambda request id: abc4219"
+     },
+     {
+      "timestamp": "09:05:31",
+      "message": "(req-4182) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:35",
+      "message": "(req-4219) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:36",
+      "message": "(req-4256) Lambda invocation failed with status: 429. Lambda request id: abc4256"
+     },
+     {
+      "timestamp": "09:05:40",
+      "message": "(req-4293) Lambda invocation failed with status: 429. Lambda request id: abc4293"
+     },
+     {
+      "timestamp": "09:05:40",
+      "message": "(req-4256) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:44",
+      "message": "(req-4293) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:45",
+      "message": "(req-4330) Lambda invocation failed with status: 429. Lambda request id: abc4330"
+     },
+     {
+      "timestamp": "09:05:49",
+      "message": "(req-4367) Lambda invocation failed with status: 429. Lambda request id: abc4367"
+     },
+     {
+      "timestamp": "09:05:49",
+      "message": "(req-4330) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:53",
+      "message": "(req-4367) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:05:54",
+      "message": "(req-4404) Lambda invocation failed with status: 429. Lambda request id: abc4404"
+     },
+     {
+      "timestamp": "09:05:58",
+      "message": "(req-4441) Lambda invocation failed with status: 429. Lambda request id: abc4441"
+     },
+     {
+      "timestamp": "09:05:58",
+      "message": "(req-4404) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:02",
+      "message": "(req-4441) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:03",
+      "message": "(req-4478) Lambda invocation failed with status: 429. Lambda request id: abc4478"
+     },
+     {
+      "timestamp": "09:06:07",
+      "message": "(req-4515) Lambda invocation failed with status: 429. Lambda request id: abc4515"
+     },
+     {
+      "timestamp": "09:06:07",
+      "message": "(req-4478) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:12",
+      "message": "(req-4552) Lambda invocation failed with status: 429. Lambda request id: abc4552"
+     },
+     {
+      "timestamp": "09:06:12",
+      "message": "(req-4515) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:16",
+      "message": "(req-4589) Lambda invocation failed with status: 429. Lambda request id: abc4589"
+     },
+     {
+      "timestamp": "09:06:16",
+      "message": "(req-4552) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:21",
+      "message": "(req-4626) Lambda invocation failed with status: 429. Lambda request id: abc4626"
+     },
+     {
+      "timestamp": "09:06:21",
+      "message": "(req-4589) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:25",
+      "message": "(req-4663) Lambda invocation failed with status: 429. Lambda request id: abc4663"
+     },
+     {
+      "timestamp": "09:06:25",
+      "message": "(req-4626) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:30",
+      "message": "(req-4700) Lambda invocation failed with status: 429. Lambda request id: abc4700"
+     },
+     {
+      "timestamp": "09:06:30",
+      "message": "(req-4663) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:34",
+      "message": "(req-4737) Lambda invocation failed with status: 429. Lambda request id: abc4737"
+     },
+     {
+      "timestamp": "09:06:34",
+      "message": "(req-4700) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:39",
+      "message": "(req-4774) Lambda invocation failed with status: 429. Lambda request id: abc4774"
+     },
+     {
+      "timestamp": "09:06:39",
+      "message": "(req-4737) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:43",
+      "message": "(req-4811) Lambda invocation failed with status: 429. Lambda request id: abc4811"
+     },
+     {
+      "timestamp": "09:06:43",
+      "message": "(req-4774) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:48",
+      "message": "(req-4848) Lambda invocation failed with status: 429. Lambda request id: abc4848"
+     },
+     {
+      "timestamp": "09:06:48",
+      "message": "(req-4811) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:52",
+      "message": "(req-4885) Lambda invocation failed with status: 429. Lambda request id: abc4885"
+     },
+     {
+      "timestamp": "09:06:52",
+      "message": "(req-4848) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:06:57",
+      "message": "(req-4922) Lambda invocation failed with status: 429. Lambda request id: abc4922"
+     },
+     {
+      "timestamp": "09:06:57",
+      "message": "(req-4885) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:01",
+      "message": "(req-4959) Lambda invocation failed with status: 429. Lambda request id: abc4959"
+     },
+     {
+      "timestamp": "09:07:02",
+      "message": "(req-4922) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:06",
+      "message": "(req-4996) Lambda invocation failed with status: 429. Lambda request id: abc4996"
+     },
+     {
+      "timestamp": "09:07:06",
+      "message": "(req-4959) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:10",
+      "message": "(req-5033) Lambda invocation failed with status: 429. Lambda request id: abc5033"
+     },
+     {
+      "timestamp": "09:07:11",
+      "message": "(req-4996) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:15",
+      "message": "(req-5070) Lambda invocation failed with status: 429. Lambda request id: abc5070"
+     },
+     {
+      "timestamp": "09:07:15",
+      "message": "(req-5033) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:19",
+      "message": "(req-5107) Lambda invocation failed with status: 429. Lambda request id: abc5107"
+     },
+     {
+      "timestamp": "09:07:20",
+      "message": "(req-5070) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:24",
+      "message": "(req-5144) Lambda invocation failed with status: 429. Lambda request id: abc5144"
+     },
+     {
+      "timestamp": "09:07:24",
+      "message": "(req-5107) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:28",
+      "message": "(req-5181) Lambda invocation failed with status: 429. Lambda request id: abc5181"
+     },
+     {
+      "timestamp": "09:07:29",
+      "message": "(req-5144) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:33",
+      "message": "(req-5218) Lambda invocation failed with status: 429. Lambda request id: abc5218"
+     },
+     {
+      "timestamp": "09:07:33",
+      "message": "(req-5181) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:37",
+      "message": "(req-5255) Lambda invocation failed with status: 429. Lambda request id: abc5255"
+     },
+     {
+      "timestamp": "09:07:38",
+      "message": "(req-5218) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:42",
+      "message": "(req-5292) Lambda invocation failed with status: 429. Lambda request id: abc5292"
+     },
+     {
+      "timestamp": "09:07:43",
+      "message": "(req-5255) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:46",
+      "message": "(req-5329) Lambda invocation failed with status: 429. Lambda request id: abc5329"
+     },
+     {
+      "timestamp": "09:07:47",
+      "message": "(req-5292) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:51",
+      "message": "(req-5366) Lambda invocation failed with status: 429. Lambda request id: abc5366"
+     },
+     {
+      "timestamp": "09:07:52",
+      "message": "(req-5329) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:07:55",
+      "message": "(req-5403) Lambda invocation failed with status: 429. Lambda request id: abc5403"
+     },
+     {
+      "timestamp": "09:07:56",
+      "message": "(req-5366) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:00",
+      "message": "(req-5440) Lambda invocation failed with status: 429. Lambda request id: abc5440"
+     },
+     {
+      "timestamp": "09:08:01",
+      "message": "(req-5403) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:04",
+      "message": "(req-5477) Lambda invocation failed with status: 429. Lambda request id: abc5477"
+     },
+     {
+      "timestamp": "09:08:05",
+      "message": "(req-5440) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:09",
+      "message": "(req-5514) Lambda invocation failed with status: 429. Lambda request id: abc5514"
+     },
+     {
+      "timestamp": "09:08:10",
+      "message": "(req-5477) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:13",
+      "message": "(req-5551) Lambda invocation failed with status: 429. Lambda request id: abc5551"
+     },
+     {
+      "timestamp": "09:08:14",
+      "message": "(req-5514) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:18",
+      "message": "(req-5588) Lambda invocation failed with status: 429. Lambda request id: abc5588"
+     },
+     {
+      "timestamp": "09:08:19",
+      "message": "(req-5551) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:22",
+      "message": "(req-5625) Lambda invocation failed with status: 429. Lambda request id: abc5625"
+     },
+     {
+      "timestamp": "09:08:23",
+      "message": "(req-5588) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:27",
+      "message": "(req-5662) Lambda invocation failed with status: 429. Lambda request id: abc5662"
+     },
+     {
+      "timestamp": "09:08:28",
+      "message": "(req-5625) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:31",
+      "message": "(req-5699) Lambda invocation failed with status: 429. Lambda request id: abc5699"
+     },
+     {
+      "timestamp": "09:08:33",
+      "message": "(req-5662) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:36",
+      "message": "(req-5736) Lambda invocation failed with status: 429. Lambda request id: abc5736"
+     },
+     {
+      "timestamp": "09:08:37",
+      "message": "(req-5699) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:40",
+      "message": "(req-5773) Lambda invocation failed with status: 429. Lambda request id: abc5773"
+     },
+     {
+      "timestamp": "09:08:42",
+      "message": "(req-5736) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:45",
+      "message": "(req-5810) Lambda invocation failed with status: 429. Lambda request id: abc5810"
+     },
+     {
+      "timestamp": "09:08:46",
+      "message": "(req-5773) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:49",
+      "message": "(req-5847) Lambda invocation failed with status: 429. Lambda request id: abc5847"
+     },
+     {
+      "timestamp": "09:08:51",
+      "message": "(req-5810) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:54",
+      "message": "(req-5884) Lambda invocation failed with status: 429. Lambda request id: abc5884"
+     },
+     {
+      "timestamp": "09:08:55",
+      "message": "(req-5847) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:08:58",
+      "message": "(req-5921) Lambda invocation failed with status: 429. Lambda request id: abc5921"
+     },
+     {
+      "timestamp": "09:09:00",
+      "message": "(req-5884) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:03",
+      "message": "(req-5958) Lambda invocation failed with status: 429. Lambda request id: abc5958"
+     },
+     {
+      "timestamp": "09:09:04",
+      "message": "(req-5921) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:07",
+      "message": "(req-5995) Lambda invocation failed with status: 429. Lambda request id: abc5995"
+     },
+     {
+      "timestamp": "09:09:09",
+      "message": "(req-5958) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:12",
+      "message": "(req-6032) Lambda invocation failed with status: 429. Lambda request id: abc6032"
+     },
+     {
+      "timestamp": "09:09:13",
+      "message": "(req-5995) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:16",
+      "message": "(req-6069) Lambda invocation failed with status: 429. Lambda request id: abc6069"
+     },
+     {
+      "timestamp": "09:09:18",
+      "message": "(req-6032) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:21",
+      "message": "(req-6106) Lambda invocation failed with status: 429. Lambda request id: abc6106"
+     },
+     {
+      "timestamp": "09:09:23",
+      "message": "(req-6069) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:25",
+      "message": "(req-6143) Lambda invocation failed with status: 429. Lambda request id: abc6143"
+     },
+     {
+      "timestamp": "09:09:27",
+      "message": "(req-6106) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:30",
+      "message": "(req-6180) Lambda invocation failed with status: 429. Lambda request id: abc6180"
+     },
+     {
+      "timestamp": "09:09:32",
+      "message": "(req-6143) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:34",
+      "message": "(req-6217) Lambda invocation failed with status: 429. Lambda request id: abc6217"
+     },
+     {
+      "timestamp": "09:09:36",
+      "message": "(req-6180) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:39",
+      "message": "(req-6254) Lambda invocation failed with status: 429. Lambda request id: abc6254"
+     },
+     {
+      "timestamp": "09:09:41",
+      "message": "(req-6217) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:43",
+      "message": "(req-6291) Lambda invocation failed with status: 429. Lambda request id: abc6291"
+     },
+     {
+      "timestamp": "09:09:45",
+      "message": "(req-6254) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:48",
+      "message": "(req-6328) Lambda invocation failed with status: 429. Lambda request id: abc6328"
+     },
+     {
+      "timestamp": "09:09:50",
+      "message": "(req-6291) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:52",
+      "message": "(req-6365) Lambda invocation failed with status: 429. Lambda request id: abc6365"
+     },
+     {
+      "timestamp": "09:09:54",
+      "message": "(req-6328) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:09:57",
+      "message": "(req-6402) Lambda invocation failed with status: 429. Lambda request id: abc6402"
+     },
+     {
+      "timestamp": "09:09:59",
+      "message": "(req-6365) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:01",
+      "message": "(req-6439) Lambda invocation failed with status: 429. Lambda request id: abc6439"
+     },
+     {
+      "timestamp": "09:10:03",
+      "message": "(req-6402) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:06",
+      "message": "(req-6476) Lambda invocation failed with status: 429. Lambda request id: abc6476"
+     },
+     {
+      "timestamp": "09:10:08",
+      "message": "(req-6439) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:10",
+      "message": "(req-6513) Lambda invocation failed with status: 429. Lambda request id: abc6513"
+     },
+     {
+      "timestamp": "09:10:13",
+      "message": "(req-6476) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:15",
+      "message": "(req-6550) Lambda invocation failed with status: 429. Lambda request id: abc6550"
+     },
+     {
+      "timestamp": "09:10:17",
+      "message": "(req-6513) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:19",
+      "message": "(req-6587) Lambda invocation failed with status: 429. Lambda request id: abc6587"
+     },
+     {
+      "timestamp": "09:10:22",
+      "message": "(req-6550) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:24",
+      "message": "(req-6624) Lambda invocation failed with status: 429. Lambda request id: abc6624"
+     },
+     {
+      "timestamp": "09:10:26",
+      "message": "(req-6587) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:28",
+      "message": "(req-6661) Lambda invocation failed with status: 429. Lambda request id: abc6661"
+     },
+     {
+      "timestamp": "09:10:31",
+      "message": "(req-6624) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:33",
+      "message": "(req-6698) Lambda invocation failed with status: 429. Lambda request id: abc6698"
+     },
+     {
+      "timestamp": "09:10:35",
+      "message": "(req-6661) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:37",
+      "message": "(req-6735) Lambda invocation failed with status: 429. Lambda request id: abc6735"
+     },
+     {
+      "timestamp": "09:10:40",
+      "message": "(req-6698) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:42",
+      "message": "(req-6772) Lambda invocation failed with status: 429. Lambda request id: abc6772"
+     },
+     {
+      "timestamp": "09:10:44",
+      "message": "(req-6735) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:46",
+      "message": "(req-6809) Lambda invocation failed with status: 429. Lambda request id: abc6809"
+     },
+     {
+      "timestamp": "09:10:49",
+      "message": "(req-6772) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:51",
+      "message": "(req-6846) Lambda invocation failed with status: 429. Lambda request id: abc6846"
+     },
+     {
+      "timestamp": "09:10:54",
+      "message": "(req-6809) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:10:55",
+      "message": "(req-6883) Lambda invocation failed with status: 429. Lambda request id: abc6883"
+     },
+     {
+      "timestamp": "09:10:58",
+      "message": "(req-6846) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:00",
+      "message": "(req-6920) Lambda invocation failed with status: 429. Lambda request id: abc6920"
+     },
+     {
+      "timestamp": "09:11:03",
+      "message": "(req-6883) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:04",
+      "message": "(req-6957) Lambda invocation failed with status: 429. Lambda request id: abc6957"
+     },
+     {
+      "timestamp": "09:11:07",
+      "message": "(req-6920) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:09",
+      "message": "(req-6994) Lambda invocation failed with status: 429. Lambda request id: abc6994"
+     },
+     {
+      "timestamp": "09:11:12",
+      "message": "(req-6957) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:13",
+      "message": "(req-7031) Lambda invocation failed with status: 429. Lambda request id: abc7031"
+     },
+     {
+      "timestamp": "09:11:16",
+      "message": "(req-6994) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:18",
+      "message": "(req-7068) Lambda invocation failed with status: 429. Lambda request id: abc7068"
+     },
+     {
+      "timestamp": "09:11:21",
+      "message": "(req-7031) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:22",
+      "message": "(req-7105) Lambda invocation failed with status: 429. Lambda request id: abc7105"
+     },
+     {
+      "timestamp": "09:11:25",
+      "message": "(req-7068) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:27",
+      "message": "(req-7142) Lambda invocation failed with status: 429. Lambda request id: abc7142"
+     },
+     {
+      "timestamp": "09:11:30",
+      "message": "(req-7105) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:31",
+      "message": "(req-7179) Lambda invocation failed with status: 429. Lambda request id: abc7179"
+     },
+     {
+      "timestamp": "09:11:34",
+      "message": "(req-7142) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:36",
+      "message": "(req-7216) Lambda invocation failed with status: 429. Lambda request id: abc7216"
+     },
+     {
+      "timestamp": "09:11:39",
+      "message": "(req-7179) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:40",
+      "message": "(req-7253) Lambda invocation failed with status: 429. Lambda request id: abc7253"
+     },
+     {
+      "timestamp": "09:11:44",
+      "message": "(req-7216) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:45",
+      "message": "(req-7290) Lambda invocation failed with status: 429. Lambda request id: abc7290"
+     },
+     {
+      "timestamp": "09:11:48",
+      "message": "(req-7253) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:49",
+      "message": "(req-7327) Lambda invocation failed with status: 429. Lambda request id: abc7327"
+     },
+     {
+      "timestamp": "09:11:53",
+      "message": "(req-7290) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:54",
+      "message": "(req-7364) Lambda invocation failed with status: 429. Lambda request id: abc7364"
+     },
+     {
+      "timestamp": "09:11:57",
+      "message": "(req-7327) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:11:58",
+      "message": "(req-7401) Lambda invocation failed with status: 429. Lambda request id: abc7401"
+     },
+     {
+      "timestamp": "09:12:02",
+      "message": "(req-7364) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:03",
+      "message": "(req-7438) Lambda invocation failed with status: 429. Lambda request id: abc7438"
+     },
+     {
+      "timestamp": "09:12:06",
+      "message": "(req-7401) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:07",
+      "message": "(req-7475) Lambda invocation failed with status: 429. Lambda request id: abc7475"
+     },
+     {
+      "timestamp": "09:12:11",
+      "message": "(req-7438) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:12",
+      "message": "(req-7512) Lambda invocation failed with status: 429. Lambda request id: abc7512"
+     },
+     {
+      "timestamp": "09:12:15",
+      "message": "(req-7475) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:16",
+      "message": "(req-7549) Lambda invocation failed with status: 429. Lambda request id: abc7549"
+     },
+     {
+      "timestamp": "09:12:20",
+      "message": "(req-7512) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:21",
+      "message": "(req-7586) Lambda invocation failed with status: 429. Lambda request id: abc7586"
+     },
+     {
+      "timestamp": "09:12:24",
+      "message": "(req-7549) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:25",
+      "message": "(req-7623) Lambda invocation failed with status: 429. Lambda request id: abc7623"
+     },
+     {
+      "timestamp": "09:12:29",
+      "message": "(req-7586) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:30",
+      "message": "(req-7660) Lambda invocation failed with status: 429. Lambda request id: abc7660"
+     },
+     {
+      "timestamp": "09:12:34",
+      "message": "(req-7697) Lambda invocation failed with status: 429. Lambda request id: abc7697"
+     },
+     {
+      "timestamp": "09:12:34",
+      "message": "(req-7623) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:38",
+      "message": "(req-7660) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:39",
+      "message": "(req-7734) Lambda invocation failed with status: 429. Lambda request id: abc7734"
+     },
+     {
+      "timestamp": "09:12:43",
+      "message": "(req-7771) Lambda invocation failed with status: 429. Lambda request id: abc7771"
+     },
+     {
+      "timestamp": "09:12:43",
+      "message": "(req-7697) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:47",
+      "message": "(req-7734) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:48",
+      "message": "(req-7808) Lambda invocation failed with status: 429. Lambda request id: abc7808"
+     },
+     {
+      "timestamp": "09:12:52",
+      "message": "(req-7845) Lambda invocation failed with status: 429. Lambda request id: abc7845"
+     },
+     {
+      "timestamp": "09:12:52",
+      "message": "(req-7771) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:56",
+      "message": "(req-7808) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:12:57",
+      "message": "(req-7882) Lambda invocation failed with status: 429. Lambda request id: abc7882"
+     },
+     {
+      "timestamp": "09:13:01",
+      "message": "(req-7919) Lambda invocation failed with status: 429. Lambda request id: abc7919"
+     },
+     {
+      "timestamp": "09:13:01",
+      "message": "(req-7845) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:13:05",
+      "message": "(req-7882) Execution failed due to configuration error: Rate Exceeded."
+     },
+     {
+      "timestamp": "09:13:06",
+      "message": "(req-7956) Lambda invocation failed with status: 429. Lambda request id: abc7956"
+     },
+     {
+      "timestamp": "09:13:10",
+      "message": "(req-7993) Lambda invocation failed with status: 429. Lambda request id: abc7993"
+     },
+     {
+      "timestamp": "09:13:10",
+      "message": "(req-7919) Execution failed due to configuration error: Rate Exceeded."
+     }
+    ],
+    "/aws/lambda/appointments-api": [
+     {
+      "timestamp": "07:14:00",
+      "message": "INFO GET /appointments 200 1000ms"
+     },
+     {
+      "timestamp": "07:15:54",
+      "message": "INFO GET /appointments 200 1037ms"
+     },
+     {
+      "timestamp": "07:17:48",
+      "message": "INFO GET /appointments 200 1074ms"
+     },
+     {
+      "timestamp": "07:19:42",
+      "message": "INFO GET /appointments 200 1111ms"
+     },
+     {
+      "timestamp": "07:21:36",
+      "message": "INFO GET /appointments 200 1148ms"
+     },
+     {
+      "timestamp": "07:23:30",
+      "message": "INFO GET /appointments 200 1185ms"
+     },
+     {
+      "timestamp": "07:25:24",
+      "message": "INFO GET /appointments 200 1222ms"
+     },
+     {
+      "timestamp": "07:27:18",
+      "message": "INFO GET /appointments 200 1259ms"
+     },
+     {
+      "timestamp": "07:29:12",
+      "message": "INFO GET /appointments 200 1296ms"
+     },
+     {
+      "timestamp": "07:31:06",
+      "message": "INFO GET /appointments 200 1333ms"
+     },
+     {
+      "timestamp": "07:33:00",
+      "message": "INFO GET /appointments 200 1370ms"
+     },
+     {
+      "timestamp": "07:34:54",
+      "message": "INFO GET /appointments 200 1407ms"
+     },
+     {
+      "timestamp": "07:36:48",
+      "message": "INFO GET /appointments 200 1444ms"
+     },
+     {
+      "timestamp": "07:38:42",
+      "message": "INFO GET /appointments 200 1481ms"
+     },
+     {
+      "timestamp": "07:40:36",
+      "message": "INFO GET /appointments 200 1518ms"
+     },
+     {
+      "timestamp": "07:42:30",
+      "message": "INFO GET /appointments 200 1555ms"
+     },
+     {
+      "timestamp": "07:44:24",
+      "message": "INFO GET /appointments 200 1592ms"
+     },
+     {
+      "timestamp": "07:46:18",
+      "message": "INFO GET /appointments 200 1629ms"
+     },
+     {
+      "timestamp": "07:48:12",
+      "message": "INFO GET /appointments 200 1666ms"
+     },
+     {
+      "timestamp": "07:50:06",
+      "message": "INFO GET /appointments 200 1703ms"
+     },
+     {
+      "timestamp": "07:52:00",
+      "message": "INFO GET /appointments 200 1740ms"
+     },
+     {
+      "timestamp": "07:53:54",
+      "message": "INFO GET /appointments 200 1777ms"
+     },
+     {
+      "timestamp": "07:55:48",
+      "message": "INFO GET /appointments 200 1814ms"
+     },
+     {
+      "timestamp": "07:57:42",
+      "message": "INFO GET /appointments 200 1851ms"
+     },
+     {
+      "timestamp": "07:59:36",
+      "message": "INFO GET /appointments 200 1888ms"
+     },
+     {
+      "timestamp": "08:01:30",
+      "message": "INFO GET /appointments 200 1925ms"
+     },
+     {
+      "timestamp": "08:03:24",
+      "message": "INFO GET /appointments 200 1962ms"
+     },
+     {
+      "timestamp": "08:05:18",
+      "message": "INFO GET /appointments 200 1999ms"
+     },
+     {
+      "timestamp": "08:07:12",
+      "message": "INFO GET /appointments 200 2036ms"
+     },
+     {
+      "timestamp": "08:09:06",
+      "message": "INFO GET /appointments 200 2073ms"
+     },
+     {
+      "timestamp": "08:11:00",
+      "message": "INFO GET /appointments 200 2110ms"
+     },
+     {
+      "timestamp": "08:12:54",
+      "message": "INFO GET /appointments 200 2147ms"
+     },
+     {
+      "timestamp": "08:14:48",
+      "message": "INFO GET /appointments 200 2184ms"
+     },
+     {
+      "timestamp": "08:16:42",
+      "message": "INFO GET /appointments 200 2221ms"
+     },
+     {
+      "timestamp": "08:18:36",
+      "message": "INFO GET /appointments 200 2258ms"
+     },
+     {
+      "timestamp": "08:20:30",
+      "message": "INFO GET /appointments 200 2295ms"
+     },
+     {
+      "timestamp": "08:22:24",
+      "message": "INFO GET /appointments 200 2332ms"
+     },
+     {
+      "timestamp": "08:24:18",
+      "message": "INFO GET /appointments 200 2369ms"
+     },
+     {
+      "timestamp": "08:26:12",
+      "message": "INFO GET /appointments 200 2406ms"
+     },
+     {
+      "timestamp": "08:28:06",
+      "message": "INFO GET /appointments 200 2443ms"
+     },
+     {
+      "timestamp": "08:30:00",
+      "message": "INFO GET /appointments 200 2480ms"
+     },
+     {
+      "timestamp": "08:31:54",
+      "message": "INFO GET /appointments 200 2517ms"
+     },
+     {
+      "timestamp": "08:33:48",
+      "message": "INFO GET /appointments 200 2554ms"
+     },
+     {
+      "timestamp": "08:35:42",
+      "message": "INFO GET /appointments 200 2591ms"
+     },
+     {
+      "timestamp": "08:37:36",
+      "message": "INFO GET /appointments 200 2628ms"
+     },
+     {
+      "timestamp": "08:39:30",
+      "message": "INFO GET /appointments 200 2665ms"
+     },
+     {
+      "timestamp": "08:41:24",
+      "message": "INFO GET /appointments 200 2702ms"
+     },
+     {
+      "timestamp": "08:43:18",
+      "message": "INFO GET /appointments 200 2739ms"
+     },
+     {
+      "timestamp": "08:45:12",
+      "message": "INFO GET /appointments 200 2776ms"
+     },
+     {
+      "timestamp": "08:47:06",
+      "message": "INFO GET /appointments 200 2813ms"
+     },
+     {
+      "timestamp": "08:49:00",
+      "message": "INFO GET /appointments 200 2850ms"
+     },
+     {
+      "timestamp": "08:50:54",
+      "message": "INFO GET /appointments 200 2887ms"
+     },
+     {
+      "timestamp": "08:52:48",
+      "message": "INFO GET /appointments 200 2924ms"
+     },
+     {
+      "timestamp": "08:54:42",
+      "message": "INFO GET /appointments 200 2961ms"
+     },
+     {
+      "timestamp": "08:56:36",
+      "message": "INFO GET /appointments 200 2998ms"
+     },
+     {
+      "timestamp": "08:58:30",
+      "message": "INFO GET /appointments 200 3035ms"
+     },
+     {
+      "timestamp": "09:00:24",
+      "message": "INFO GET /appointments 200 3072ms"
+     },
+     {
+      "timestamp": "09:02:18",
+      "message": "INFO GET /appointments 200 3109ms"
+     },
+     {
+      "timestamp": "09:04:12",
+      "message": "INFO GET /appointments 200 3146ms"
+     },
+     {
+      "timestamp": "09:06:06",
+      "message": "INFO GET /appointments 200 3183ms"
+     }
+    ],
+    "/aws/lambda/reports-worker": [
+     {
+      "timestamp": "09:06:00",
+      "message": "INFO reports-worker 1.8.2 started"
+     },
+     {
+      "timestamp": "09:08:32",
+      "message": "INFO reports-worker 1.8.2 started"
+     },
+     {
+      "timestamp": "09:11:04",
+      "message": "INFO reports-worker 1.8.2 started"
+     }
+    ]
+   },
+   "resources": {
+    "appointments-api": {
+     "type": "lambda",
+     "name": "appointments-api",
+     "runtime": "python3.13",
+     "memory_mb": 1024,
+     "timeout_s": 10,
+     "last_modified": "2026-11-23T14:34:00Z",
+     "environment_keys": [
+      "TABLE"
+     ],
+     "reserved_concurrency": 5
+    },
+    "reports-worker": {
+     "type": "lambda",
+     "name": "reports-worker",
+     "runtime": "python3.13",
+     "memory_mb": 2048,
+     "timeout_s": 900,
+     "last_modified": "2026-11-26T09:05:00Z",
+     "environment_keys": [
+      "BUCKET"
+     ],
+     "reserved_concurrency": null,
+     "trigger": "SQS reports-queue (async)"
+    }
+   }
+  }
+ },
+ "expected": {
+  "change_event": "PutFunctionConcurrency20171031",
+  "change_id": "e41b-77aa-4c0d-b9de-2f6f2a1c9b02",
+  "cause_any": [
+   [
+    "concurrency",
+    "throttl"
+   ]
+  ],
+  "not_blamed": "reports-worker",
+  "severity": [
+   "SEV1",
+   "SEV2"
+  ]
+ }
+}

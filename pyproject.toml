@@ -1,0 +1,25 @@
+[project]
+name = "nightshift"
+version = "0.1.0"
+description = "AI on-call engineer for AWS accounts: a Strands agent on Amazon Bedrock that triages CloudWatch alarms with read-only evidence."
+readme = "README.md"
+authors = [
+    { name = "Avisha Srivastava" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "boto3==1.44.13",
+    "fastapi>=0.165.0",
+    "pydantic>=2.14.4",
+    "strands-agents==1.68.0",
+    "uvicorn>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.22,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

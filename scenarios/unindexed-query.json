@@ -1,0 +1,2802 @@
+{
+ "name": "unindexed-query",
+ "title": "orders-db CPU pinned after a release",
+ "now": "2026-11-27T10:41:00Z",
+ "accounts": [
+  {
+   "id": "111122223333",
+   "name": "acme-prod",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "444455556666",
+   "name": "acme-staging",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "777788889999",
+   "name": "globex-prod",
+   "customer": "Globex Health",
+   "region": "eu-west-1"
+  }
+ ],
+ "alert": "CloudWatch alarm 'orders-db-cpu-high' is in ALARM in account 111122223333 (acme-prod, Acme Retail): Threshold Crossed: 3 datapoints [94.1, 97.8, 98.6] were > 90.0.",
+ "evidence": {
+  "111122223333": {
+   "alarms": {
+    "orders-db-cpu-high": {
+     "name": "orders-db-cpu-high",
+     "state": "ALARM",
+     "namespace": "AWS/RDS",
+     "metric": "CPUUtilization",
+     "dimensions": {
+      "DBInstanceIdentifier": "orders-db"
+     },
+     "threshold": 90,
+     "comparison": "GreaterThanThreshold",
+     "period_seconds": 300,
+     "state_changed": "2026-11-27T10:25:00Z",
+     "reason": "Threshold Crossed: 3 datapoints [94.1, 97.8, 98.6] were > 90.0",
+     "history": []
+    }
+   },
+   "metrics": [
+    {
+     "namespace": "AWS/RDS",
+     "metric": "CPUUtilization",
+     "dimensions": {
+      "DBInstanceIdentifier": "orders-db"
+     },
+     "stat": "Average",
+     "period_minutes": 5,
+     "threshold": 90,
+     "points": [
+      [
+       "07:41",
+       25.43
+      ],
+      [
+       "07:46",
+       24.57
+      ],
+      [
+       "07:51",
+       25.47
+      ],
+      [
+       "07:56",
+       23.24
+      ],
+      [
+       "08:01",
+       26.88
+      ],
+      [
+       "08:06",
+       26.94
+      ],
+      [
+       "08:11",
+       25.92
+      ],
+      [
+       "08:16",
+       22.96
+      ],
+      [
+       "08:21",
+       25.12
+      ],
+      [
+       "08:26",
+       23.97
+      ],
+      [
+       "08:31",
+       23.5
+      ],
+      [
+       "08:36",
+       27.72
+      ],
+      [
+       "08:41",
+       27.98
+      ],
+      [
+       "08:46",
+       22.27
+      ],
+      [
+       "08:51",
+       27.16
+      ],
+      [
+       "08:56",
+       25.62
+      ],
+      [
+       "09:01",
+       24.29
+      ],
+      [
+       "09:06",
+       23.7
+      ],
+      [
+       "09:11",
+       26.05
+      ],
+      [
+       "09:16",
+       24.74
+      ],
+      [
+       "09:21",
+       26.12
+      ],
+      [
+       "09:26",
+       25.97
+      ],
+      [
+       "09:31",
+       22.8
+      ],
+      [
+       "09:36",
+       26.61
+      ],
+      [
+       "09:41",
+       27.89
+      ],
+      [
+       "09:46",
+       27.82
+      ],
+      [
+       "09:51",
+       25.68
+      ],
+      [
+       "09:56",
+       22.27
+      ],
+      [
+       "10:01",
+       22.02
+      ],
+      [
+       "10:06",
+       22.8
+      ],
+      [
+       "10:11",
+       27.65
+      ],
+      [
+       "10:16",
+       94.51
+      ],
+      [
+       "10:21",
+       94.83
+      ],
+      [
+       "10:26",
+       97.49
+      ],
+      [
+       "10:31",
+       94.57
+      ],
+      [
+       "10:36",
+       95.74
+      ],
+      [
+       "10:41",
+       95.18
+      ]
+     ]
+    },
+    {
+     "namespace": "AWS/RDS",
+     "metric": "DatabaseConnections",
+     "dimensions": {
+      "DBInstanceIdentifier": "orders-db"
+     },
+     "stat": "Average",
+     "period_minutes": 5,
+     "points": [
+      [
+       "07:41",
+       50.71
+      ],
+      [
+       "07:46",
+       51.36
+      ],
+      [
+       "07:51",
+       53.55
+      ],
+      [
+       "07:56",
+       50.79
+      ],
+      [
+       "08:01",
+       51.05
+      ],
+      [
+       "08:06",
+       51.52
+      ],
+      [
+       "08:11",
+       49.11
+      ],
+      [
+       "08:16",
+       51.07
+      ],
+      [
+       "08:21",
+       51.78
+      ],
+      [
+       "08:26",
+       52.76
+      ],
+      [
+       "08:31",
+       48.56
+      ],
+      [
+       "08:36",
+       49.82
+      ],
+      [
+       "08:41",
+       48.54
+      ],
+      [
+       "08:46",
+       52.86
+      ],
+      [
+       "08:51",
+       52.16
+      ],
+      [
+       "08:56",
+       48.25
+      ],
+      [
+       "09:01",
+       53.89
+      ],
+      [
+       "09:06",
+       53.79
+      ],
+      [
+       "09:11",
+       51.92
+      ],
+      [
+       "09:16",
+       51.69
+      ],
+      [
+       "09:21",
+       48.94
+      ],
+      [
+       "09:26",
+       48.09
+      ],
+      [
+       "09:31",
+       51.17
+      ],
+      [
+       "09:36",
+       48.36
+      ],
+      [
+       "09:41",
+       49.14
+      ],
+      [
+       "09:46",
+       49.45
+      ],
+      [
+       "09:51",
+       48.18
+      ],
+      [
+       "09:56",
+       50.78
+      ],
+      [
+       "10:01",
+       50.64
+      ],
+      [
+       "10:06",
+       53.05
+      ],
+      [
+       "10:11",
+       51.11
+      ],
+      [
+       "10:16",
+       51.84
+      ],
+      [
+       "10:21",
+       51.0
+      ],
+      [
+       "10:26",
+       51.97
+      ],
+      [
+       "10:31",
+       50.74
+      ],
+      [
+       "10:36",
+       49.67
+      ],
+      [
+       "10:41",
+       53.99
+      ]
+     ]
+    },
+    {
+     "namespace": "AWS/RDS",
+     "metric": "ReadIOPS",
+     "dimensions": {
+      "DBInstanceIdentifier": "orders-db"
+     },
+     "stat": "Average",
+     "period_minutes": 5,
+     "points": [
+      [
+       "07:41",
+       328.47
+      ],
+      [
+       "07:46",
+       339.45
+      ],
+      [
+       "07:51",
+       339.98
+      ],
+      [
+       "07:56",
+       308.56
+      ],
+      [
+       "08:01",
+       300.65
+      ],
+      [
+       "08:06",
+       322.49
+      ],
+      [
+       "08:11",
+       316.44
+      ],
+      [
+       "08:16",
+       348.62
+      ],
+      [
+       "08:21",
+       341.44
+      ],
+      [
+       "08:26",
+       336.09
+      ],
+      [
+       "08:31",
+       333.49
+      ],
+      [
+       "08:36",
+       339.68
+      ],
+      [
+       "08:41",
+       308.72
+      ],
+      [
+       "08:46",
+       326.4
+      ],
+      [
+       "08:51",
+       309.74
+      ],
+      [
+       "08:56",
+       354.36
+      ],
+      [
+       "09:01",
+       303.53
+      ],
+      [
+       "09:06",
+       349.13
+      ],
+      [
+       "09:11",
+       304.48
+      ],
+      [
+       "09:16",
+       341.22
+      ],
+      [
+       "09:21",
+       320.22
+      ],
+      [
+       "09:26",
+       324.28
+      ],
+      [
+       "09:31",
+       350.54
+      ],
+      [
+       "09:36",
+       301.12
+      ],
+      [
+       "09:41",
+       303.65
+      ],
+      [
+       "09:46",
+       354.9
+      ],
+      [
+       "09:51",
+       330.54
+      ],
+      [
+       "09:56",
+       305.46
+      ],
+      [
+       "10:01",
+       359.23
+      ],
+      [
+       "10:06",
+       356.8
+      ],
+      [
+       "10:11",
+       306.75
+      ],
+      [
+       "10:16",
+       5496.24
+      ],
+      [
+       "10:21",
+       5294.55
+      ],
+      [
+       "10:26",
+       5418.78
+      ],
+      [
+       "10:31",
+       5635.02
+      ],
+      [
+       "10:36",
+       5314.47
+      ],
+      [
+       "10:41",
+       5687.78
+      ]
+     ]
+    }
+   ],
+   "cloudtrail": [
+    {
+     "id": "a1f0-noise-1",
+     "time": "2026-11-27T09:06:00Z",
+     "event": "TagResource",
+     "source": "lambda.amazonaws.com",
+     "actor": "arn:aws:iam::111122223333:user/finops-tagger",
+     "resources": [
+      "billing-report"
+     ],
+     "request": {
+      "tags": {
+       "cost-center": "cc-114"
+      }
+     }
+    },
+    {
+     "id": "a1f0-noise-2",
+     "time": "2026-11-27T09:40:00Z",
+     "event": "PutRetentionPolicy",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:iam::111122223333:role/platform-automation",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": {
+      "retentionInDays": 30
+     }
+    },
+    {
+     "id": "a1f0-noise-3",
+     "time": "2026-11-27T10:29:00Z",
+     "event": "CreateLogStream",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:sts::111122223333:assumed-role/lambda-exec/billing-report",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": null
+    },
+    {
+     "id": "c9d1-0b2e-41aa-8e77-5d3a9f0c2b33",
+     "time": "2026-11-27T10:10:00Z",
+     "event": "CreateDeployment",
+     "source": "codedeploy.amazonaws.com",
+     "actor": "arn:aws:sts::111122223333:assumed-role/github-deploy/deploy-bot",
+     "resources": [
+      "orders-service"
+     ],
+     "request": {
+      "applicationName": "orders-service",
+      "deploymentGroupName": "prod",
+      "revision": {
+       "gitHubLocation": {
+        "commitId": "9f3c2a1",
+        "repository": "acme/orders-service"
+       }
+      }
+     }
+    },
+    {
+     "id": "c9d1-noise-6",
+     "time": "2026-11-27T08:11:00Z",
+     "event": "ModifyDBParameterGroup",
+     "source": "rds.amazonaws.com",
+     "actor": "arn:aws:iam::111122223333:user/dba.priya",
+     "resources": [
+      "orders-db-params"
+     ],
+     "request": {
+      "parameters": [
+       {
+        "parameterName": "log_min_duration_statement",
+        "parameterValue": "1000"
+       }
+      ]
+     }
+    }
+   ],
+   "logs": {
+    "/aws/rds/instance/orders-db/postgresql": [
+     {
+      "timestamp": "10:13:00",
+      "message": "LOG:  duration: 41000 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:13:06",
+      "message": "LOG:  duration: 41037 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:13:12",
+      "message": "LOG:  duration: 41074 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:13:18",
+      "message": "LOG:  duration: 41111 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:13:24",
+      "message": "LOG:  duration: 41148 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:13:30",
+      "message": "LOG:  duration: 41185 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:13:36",
+      "message": "LOG:  duration: 41222 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:13:42",
+      "message": "LOG:  duration: 41259 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:13:49",
+      "message": "LOG:  duration: 41296 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:13:55",
+      "message": "LOG:  duration: 41333 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:14:00",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1000\", size 18874368"
+     },
+     {
+      "timestamp": "10:14:01",
+      "message": "LOG:  duration: 41370 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:14:07",
+      "message": "LOG:  duration: 41407 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:14:13",
+      "message": "LOG:  duration: 41444 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:14:19",
+      "message": "LOG:  duration: 41481 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:14:25",
+      "message": "LOG:  duration: 41518 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:14:32",
+      "message": "LOG:  duration: 41555 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:14:34",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1037\", size 18874368"
+     },
+     {
+      "timestamp": "10:14:38",
+      "message": "LOG:  duration: 41592 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:14:44",
+      "message": "LOG:  duration: 41629 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:14:50",
+      "message": "LOG:  duration: 41666 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:14:56",
+      "message": "LOG:  duration: 41703 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:15:02",
+      "message": "LOG:  duration: 41740 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:15:08",
+      "message": "LOG:  duration: 41777 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:15:09",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1074\", size 18874368"
+     },
+     {
+      "timestamp": "10:15:15",
+      "message": "LOG:  duration: 41814 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:15:21",
+      "message": "LOG:  duration: 41851 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:15:27",
+      "message": "LOG:  duration: 41888 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:15:33",
+      "message": "LOG:  duration: 41925 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:15:39",
+      "message": "LOG:  duration: 41962 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:15:44",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1111\", size 18874368"
+     },
+     {
+      "timestamp": "10:15:45",
+      "message": "LOG:  duration: 41999 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:15:51",
+      "message": "LOG:  duration: 42036 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:15:58",
+      "message": "LOG:  duration: 42073 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:16:04",
+      "message": "LOG:  duration: 42110 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:16:10",
+      "message": "LOG:  duration: 42147 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:16:16",
+      "message": "LOG:  duration: 42184 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:16:19",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1148\", size 18874368"
+     },
+     {
+      "timestamp": "10:16:22",
+      "message": "LOG:  duration: 42221 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:16:28",
+      "message": "LOG:  duration: 42258 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:16:34",
+      "message": "LOG:  duration: 42295 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:16:40",
+      "message": "LOG:  duration: 42332 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:16:47",
+      "message": "LOG:  duration: 42369 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:16:53",
+      "message": "LOG:  duration: 42406 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:16:54",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1185\", size 18874368"
+     },
+     {
+      "timestamp": "10:16:59",
+      "message": "LOG:  duration: 42443 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:17:05",
+      "message": "LOG:  duration: 42480 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:17:11",
+      "message": "LOG:  duration: 42517 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:17:17",
+      "message": "LOG:  duration: 42554 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:17:23",
+      "message": "LOG:  duration: 42591 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:17:29",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1222\", size 18874368"
+     },
+     {
+      "timestamp": "10:17:30",
+      "message": "LOG:  duration: 42628 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:17:36",
+      "message": "LOG:  duration: 42665 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:17:42",
+      "message": "LOG:  duration: 42702 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:17:48",
+      "message": "LOG:  duration: 42739 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:17:54",
+      "message": "LOG:  duration: 42776 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:18:00",
+      "message": "LOG:  duration: 42813 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:18:04",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1259\", size 18874368"
+     },
+     {
+      "timestamp": "10:18:06",
+      "message": "LOG:  duration: 42850 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:18:13",
+      "message": "LOG:  duration: 42887 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:18:19",
+      "message": "LOG:  duration: 42924 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:18:25",
+      "message": "LOG:  duration: 42961 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:18:31",
+      "message": "LOG:  duration: 42998 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:18:37",
+      "message": "LOG:  duration: 43035 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:18:39",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1296\", size 18874368"
+     },
+     {
+      "timestamp": "10:18:43",
+      "message": "LOG:  duration: 43072 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:18:49",
+      "message": "LOG:  duration: 43109 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:18:56",
+      "message": "LOG:  duration: 43146 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:19:02",
+      "message": "LOG:  duration: 43183 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:19:08",
+      "message": "LOG:  duration: 43220 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:19:14",
+      "message": "LOG:  duration: 43257 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:19:14",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1333\", size 18874368"
+     },
+     {
+      "timestamp": "10:19:20",
+      "message": "LOG:  duration: 43294 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:19:26",
+      "message": "LOG:  duration: 43331 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:19:32",
+      "message": "LOG:  duration: 43368 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:19:39",
+      "message": "LOG:  duration: 43405 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:19:45",
+      "message": "LOG:  duration: 43442 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:19:49",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1370\", size 18874368"
+     },
+     {
+      "timestamp": "10:19:51",
+      "message": "LOG:  duration: 43479 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:19:57",
+      "message": "LOG:  duration: 43516 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:20:03",
+      "message": "LOG:  duration: 43553 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:20:09",
+      "message": "LOG:  duration: 43590 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:20:15",
+      "message": "LOG:  duration: 43627 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:20:21",
+      "message": "LOG:  duration: 43664 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:20:24",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1407\", size 18874368"
+     },
+     {
+      "timestamp": "10:20:28",
+      "message": "LOG:  duration: 43701 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:20:34",
+      "message": "LOG:  duration: 43738 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:20:40",
+      "message": "LOG:  duration: 43775 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:20:46",
+      "message": "LOG:  duration: 43812 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:20:52",
+      "message": "LOG:  duration: 43849 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:20:58",
+      "message": "LOG:  duration: 43886 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:20:59",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1444\", size 18874368"
+     },
+     {
+      "timestamp": "10:21:04",
+      "message": "LOG:  duration: 43923 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:21:11",
+      "message": "LOG:  duration: 43960 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:21:17",
+      "message": "LOG:  duration: 43997 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:21:23",
+      "message": "LOG:  duration: 44034 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:21:29",
+      "message": "LOG:  duration: 44071 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:21:34",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1481\", size 18874368"
+     },
+     {
+      "timestamp": "10:21:35",
+      "message": "LOG:  duration: 44108 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:21:41",
+      "message": "LOG:  duration: 44145 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:21:47",
+      "message": "LOG:  duration: 44182 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:21:54",
+      "message": "LOG:  duration: 44219 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:22:00",
+      "message": "LOG:  duration: 44256 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:22:06",
+      "message": "LOG:  duration: 44293 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:22:09",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1518\", size 18874368"
+     },
+     {
+      "timestamp": "10:22:12",
+      "message": "LOG:  duration: 44330 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:22:18",
+      "message": "LOG:  duration: 44367 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:22:24",
+      "message": "LOG:  duration: 44404 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:22:30",
+      "message": "LOG:  duration: 44441 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:22:37",
+      "message": "LOG:  duration: 44478 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:22:43",
+      "message": "LOG:  duration: 44515 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:22:44",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1555\", size 18874368"
+     },
+     {
+      "timestamp": "10:22:49",
+      "message": "LOG:  duration: 44552 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:22:55",
+      "message": "LOG:  duration: 44589 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:23:01",
+      "message": "LOG:  duration: 44626 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:23:07",
+      "message": "LOG:  duration: 44663 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:23:13",
+      "message": "LOG:  duration: 44700 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:23:19",
+      "message": "LOG:  duration: 44737 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:23:19",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1592\", size 18874368"
+     },
+     {
+      "timestamp": "10:23:26",
+      "message": "LOG:  duration: 44774 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:23:32",
+      "message": "LOG:  duration: 44811 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:23:38",
+      "message": "LOG:  duration: 44848 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:23:44",
+      "message": "LOG:  duration: 44885 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:23:50",
+      "message": "LOG:  duration: 44922 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:23:54",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1629\", size 18874368"
+     },
+     {
+      "timestamp": "10:23:56",
+      "message": "LOG:  duration: 44959 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:24:02",
+      "message": "LOG:  duration: 44996 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:24:09",
+      "message": "LOG:  duration: 45033 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:24:15",
+      "message": "LOG:  duration: 45070 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:24:21",
+      "message": "LOG:  duration: 45107 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:24:27",
+      "message": "LOG:  duration: 45144 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:24:29",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1666\", size 18874368"
+     },
+     {
+      "timestamp": "10:24:33",
+      "message": "LOG:  duration: 45181 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:24:39",
+      "message": "LOG:  duration: 45218 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:24:45",
+      "message": "LOG:  duration: 45255 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:24:52",
+      "message": "LOG:  duration: 45292 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:24:58",
+      "message": "LOG:  duration: 45329 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:25:04",
+      "message": "LOG:  duration: 45366 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:25:04",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1703\", size 18874368"
+     },
+     {
+      "timestamp": "10:25:10",
+      "message": "LOG:  duration: 45403 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:25:16",
+      "message": "LOG:  duration: 45440 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:25:22",
+      "message": "LOG:  duration: 45477 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:25:28",
+      "message": "LOG:  duration: 45514 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:25:35",
+      "message": "LOG:  duration: 45551 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:25:39",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1740\", size 18874368"
+     },
+     {
+      "timestamp": "10:25:41",
+      "message": "LOG:  duration: 45588 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:25:47",
+      "message": "LOG:  duration: 45625 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:25:53",
+      "message": "LOG:  duration: 45662 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:25:59",
+      "message": "LOG:  duration: 45699 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:26:05",
+      "message": "LOG:  duration: 45736 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:26:11",
+      "message": "LOG:  duration: 45773 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:26:14",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1777\", size 18874368"
+     },
+     {
+      "timestamp": "10:26:18",
+      "message": "LOG:  duration: 45810 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:26:24",
+      "message": "LOG:  duration: 45847 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:26:30",
+      "message": "LOG:  duration: 45884 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:26:36",
+      "message": "LOG:  duration: 45921 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:26:42",
+      "message": "LOG:  duration: 45958 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:26:48",
+      "message": "LOG:  duration: 45995 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:26:49",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1814\", size 18874368"
+     },
+     {
+      "timestamp": "10:26:54",
+      "message": "LOG:  duration: 46032 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:27:00",
+      "message": "LOG:  duration: 46069 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:27:07",
+      "message": "LOG:  duration: 46106 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:27:13",
+      "message": "LOG:  duration: 46143 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:27:19",
+      "message": "LOG:  duration: 46180 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:27:24",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1851\", size 18874368"
+     },
+     {
+      "timestamp": "10:27:25",
+      "message": "LOG:  duration: 46217 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:27:31",
+      "message": "LOG:  duration: 46254 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:27:37",
+      "message": "LOG:  duration: 46291 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:27:43",
+      "message": "LOG:  duration: 46328 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:27:50",
+      "message": "LOG:  duration: 46365 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:27:56",
+      "message": "LOG:  duration: 46402 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:27:59",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1888\", size 18874368"
+     },
+     {
+      "timestamp": "10:28:02",
+      "message": "LOG:  duration: 46439 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:28:08",
+      "message": "LOG:  duration: 46476 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:28:14",
+      "message": "LOG:  duration: 46513 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:28:20",
+      "message": "LOG:  duration: 46550 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:28:26",
+      "message": "LOG:  duration: 46587 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:28:33",
+      "message": "LOG:  duration: 46624 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:28:34",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1925\", size 18874368"
+     },
+     {
+      "timestamp": "10:28:39",
+      "message": "LOG:  duration: 46661 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:28:45",
+      "message": "LOG:  duration: 46698 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:28:51",
+      "message": "LOG:  duration: 46735 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:28:57",
+      "message": "LOG:  duration: 46772 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:29:03",
+      "message": "LOG:  duration: 46809 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:29:09",
+      "message": "LOG:  duration: 46846 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:29:09",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1962\", size 18874368"
+     },
+     {
+      "timestamp": "10:29:16",
+      "message": "LOG:  duration: 46883 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:29:22",
+      "message": "LOG:  duration: 46920 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:29:28",
+      "message": "LOG:  duration: 46957 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:29:34",
+      "message": "LOG:  duration: 46994 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:29:40",
+      "message": "LOG:  duration: 47031 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:29:44",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp1999\", size 18874368"
+     },
+     {
+      "timestamp": "10:29:46",
+      "message": "LOG:  duration: 47068 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:29:52",
+      "message": "LOG:  duration: 47105 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:29:58",
+      "message": "LOG:  duration: 47142 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:30:05",
+      "message": "LOG:  duration: 47179 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:30:11",
+      "message": "LOG:  duration: 47216 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:30:17",
+      "message": "LOG:  duration: 47253 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:30:19",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2036\", size 18874368"
+     },
+     {
+      "timestamp": "10:30:23",
+      "message": "LOG:  duration: 47290 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:30:29",
+      "message": "LOG:  duration: 47327 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:30:35",
+      "message": "LOG:  duration: 47364 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:30:41",
+      "message": "LOG:  duration: 47401 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:30:48",
+      "message": "LOG:  duration: 47438 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:30:54",
+      "message": "LOG:  duration: 47475 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:30:54",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2073\", size 18874368"
+     },
+     {
+      "timestamp": "10:31:00",
+      "message": "LOG:  duration: 47512 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:31:06",
+      "message": "LOG:  duration: 47549 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:31:12",
+      "message": "LOG:  duration: 47586 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:31:18",
+      "message": "LOG:  duration: 47623 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:31:24",
+      "message": "LOG:  duration: 47660 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:31:29",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2110\", size 18874368"
+     },
+     {
+      "timestamp": "10:31:31",
+      "message": "LOG:  duration: 47697 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:31:37",
+      "message": "LOG:  duration: 47734 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:31:43",
+      "message": "LOG:  duration: 47771 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:31:49",
+      "message": "LOG:  duration: 47808 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:31:55",
+      "message": "LOG:  duration: 47845 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:32:01",
+      "message": "LOG:  duration: 47882 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:32:04",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2147\", size 18874368"
+     },
+     {
+      "timestamp": "10:32:07",
+      "message": "LOG:  duration: 47919 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:32:14",
+      "message": "LOG:  duration: 47956 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:32:20",
+      "message": "LOG:  duration: 47993 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:32:26",
+      "message": "LOG:  duration: 48030 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:32:32",
+      "message": "LOG:  duration: 48067 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:32:38",
+      "message": "LOG:  duration: 48104 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:32:39",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2184\", size 18874368"
+     },
+     {
+      "timestamp": "10:32:44",
+      "message": "LOG:  duration: 48141 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:32:50",
+      "message": "LOG:  duration: 48178 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:32:57",
+      "message": "LOG:  duration: 48215 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:33:03",
+      "message": "LOG:  duration: 48252 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:33:09",
+      "message": "LOG:  duration: 48289 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:33:14",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2221\", size 18874368"
+     },
+     {
+      "timestamp": "10:33:15",
+      "message": "LOG:  duration: 48326 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:33:21",
+      "message": "LOG:  duration: 48363 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:33:27",
+      "message": "LOG:  duration: 48400 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:33:33",
+      "message": "LOG:  duration: 48437 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:33:39",
+      "message": "LOG:  duration: 48474 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:33:46",
+      "message": "LOG:  duration: 48511 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:33:49",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2258\", size 18874368"
+     },
+     {
+      "timestamp": "10:33:52",
+      "message": "LOG:  duration: 48548 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:33:58",
+      "message": "LOG:  duration: 48585 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:34:04",
+      "message": "LOG:  duration: 48622 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:34:10",
+      "message": "LOG:  duration: 48659 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:34:16",
+      "message": "LOG:  duration: 48696 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:34:22",
+      "message": "LOG:  duration: 48733 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:34:24",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2295\", size 18874368"
+     },
+     {
+      "timestamp": "10:34:29",
+      "message": "LOG:  duration: 48770 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:34:35",
+      "message": "LOG:  duration: 48807 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:34:41",
+      "message": "LOG:  duration: 48844 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:34:47",
+      "message": "LOG:  duration: 48881 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:34:53",
+      "message": "LOG:  duration: 48918 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:34:59",
+      "message": "LOG:  duration: 48955 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:34:59",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2332\", size 18874368"
+     },
+     {
+      "timestamp": "10:35:05",
+      "message": "LOG:  duration: 48992 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:35:12",
+      "message": "LOG:  duration: 49029 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:35:18",
+      "message": "LOG:  duration: 49066 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:35:24",
+      "message": "LOG:  duration: 49103 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:35:30",
+      "message": "LOG:  duration: 49140 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:35:34",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2369\", size 18874368"
+     },
+     {
+      "timestamp": "10:35:36",
+      "message": "LOG:  duration: 49177 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:35:42",
+      "message": "LOG:  duration: 49214 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:35:48",
+      "message": "LOG:  duration: 49251 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:35:55",
+      "message": "LOG:  duration: 49288 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:36:01",
+      "message": "LOG:  duration: 49325 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:36:07",
+      "message": "LOG:  duration: 49362 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:36:09",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2406\", size 18874368"
+     },
+     {
+      "timestamp": "10:36:13",
+      "message": "LOG:  duration: 49399 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:36:19",
+      "message": "LOG:  duration: 49436 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:36:25",
+      "message": "LOG:  duration: 49473 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:36:31",
+      "message": "LOG:  duration: 49510 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:36:37",
+      "message": "LOG:  duration: 49547 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:36:44",
+      "message": "LOG:  duration: 49584 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:36:44",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2443\", size 18874368"
+     },
+     {
+      "timestamp": "10:36:50",
+      "message": "LOG:  duration: 49621 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:36:56",
+      "message": "LOG:  duration: 49658 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:37:02",
+      "message": "LOG:  duration: 49695 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:37:08",
+      "message": "LOG:  duration: 49732 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:37:14",
+      "message": "LOG:  duration: 49769 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:37:19",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2480\", size 18874368"
+     },
+     {
+      "timestamp": "10:37:20",
+      "message": "LOG:  duration: 49806 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:37:27",
+      "message": "LOG:  duration: 49843 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:37:33",
+      "message": "LOG:  duration: 49880 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:37:39",
+      "message": "LOG:  duration: 49917 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:37:45",
+      "message": "LOG:  duration: 49954 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:37:51",
+      "message": "LOG:  duration: 49991 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:37:54",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2517\", size 18874368"
+     },
+     {
+      "timestamp": "10:37:57",
+      "message": "LOG:  duration: 41028 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:38:03",
+      "message": "LOG:  duration: 41065 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:38:10",
+      "message": "LOG:  duration: 41102 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:38:16",
+      "message": "LOG:  duration: 41139 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:38:22",
+      "message": "LOG:  duration: 41176 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:38:28",
+      "message": "LOG:  duration: 41213 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:38:29",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2554\", size 18874368"
+     },
+     {
+      "timestamp": "10:38:34",
+      "message": "LOG:  duration: 41250 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:38:40",
+      "message": "LOG:  duration: 41287 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:38:46",
+      "message": "LOG:  duration: 41324 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:38:53",
+      "message": "LOG:  duration: 41361 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:38:59",
+      "message": "LOG:  duration: 41398 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:39:04",
+      "message": "LOG:  temporary file: path \"base/pgsql_tmp/pgsql_tmp2591\", size 18874368"
+     },
+     {
+      "timestamp": "10:39:05",
+      "message": "LOG:  duration: 41435 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:39:11",
+      "message": "LOG:  duration: 41472 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:39:17",
+      "message": "LOG:  duration: 41509 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:39:23",
+      "message": "LOG:  duration: 41546 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     },
+     {
+      "timestamp": "10:39:29",
+      "message": "LOG:  duration: 41583 ms  statement: SELECT * FROM orders WHERE lower(customer_email) = $1 ORDER BY created_at DESC"
+     }
+    ],
+    "/ecs/orders-service": [
+     {
+      "timestamp": "10:11:00",
+      "message": "INFO orders-service 2.14.0 (9f3c2a1) started: new feature 'find orders by email'"
+     },
+     {
+      "timestamp": "10:13:00",
+      "message": "WARN slow query 41000ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:13:06",
+      "message": "WARN slow query 41037ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:13:13",
+      "message": "WARN slow query 41074ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:13:20",
+      "message": "WARN slow query 41111ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:13:27",
+      "message": "WARN slow query 41148ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:13:34",
+      "message": "WARN slow query 41185ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:13:41",
+      "message": "WARN slow query 41222ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:13:48",
+      "message": "WARN slow query 41259ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:13:55",
+      "message": "WARN slow query 41296ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:14:02",
+      "message": "WARN slow query 41333ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:14:09",
+      "message": "WARN slow query 41370ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:14:16",
+      "message": "WARN slow query 41407ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:14:23",
+      "message": "WARN slow query 41444ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:14:30",
+      "message": "WARN slow query 41481ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:14:37",
+      "message": "WARN slow query 41518ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:14:44",
+      "message": "WARN slow query 41555ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:14:51",
+      "message": "WARN slow query 41592ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:14:57",
+      "message": "WARN slow query 41629ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:15:04",
+      "message": "WARN slow query 41666ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:15:11",
+      "message": "WARN slow query 41703ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:15:18",
+      "message": "WARN slow query 41740ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:15:25",
+      "message": "WARN slow query 41777ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:15:32",
+      "message": "WARN slow query 41814ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:15:39",
+      "message": "WARN slow query 41851ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:15:46",
+      "message": "WARN slow query 41888ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:15:53",
+      "message": "WARN slow query 41925ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:16:00",
+      "message": "WARN slow query 41962ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:16:07",
+      "message": "WARN slow query 41999ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:16:14",
+      "message": "WARN slow query 42036ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:16:21",
+      "message": "WARN slow query 42073ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:16:28",
+      "message": "WARN slow query 42110ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:16:35",
+      "message": "WARN slow query 42147ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:16:42",
+      "message": "WARN slow query 42184ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:16:48",
+      "message": "WARN slow query 42221ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:16:55",
+      "message": "WARN slow query 42258ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:17:02",
+      "message": "WARN slow query 42295ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:17:09",
+      "message": "WARN slow query 42332ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:17:16",
+      "message": "WARN slow query 42369ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:17:23",
+      "message": "WARN slow query 42406ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:17:30",
+      "message": "WARN slow query 42443ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:17:37",
+      "message": "WARN slow query 42480ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:17:44",
+      "message": "WARN slow query 42517ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:17:51",
+      "message": "WARN slow query 42554ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:17:58",
+      "message": "WARN slow query 42591ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:18:05",
+      "message": "WARN slow query 42628ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:18:12",
+      "message": "WARN slow query 42665ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:18:19",
+      "message": "WARN slow query 42702ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:18:26",
+      "message": "WARN slow query 42739ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:18:33",
+      "message": "WARN slow query 42776ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:18:40",
+      "message": "WARN slow query 42813ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:18:46",
+      "message": "WARN slow query 42850ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:18:53",
+      "message": "WARN slow query 42887ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:19:00",
+      "message": "WARN slow query 42924ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:19:07",
+      "message": "WARN slow query 42961ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:19:14",
+      "message": "WARN slow query 42998ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:19:21",
+      "message": "WARN slow query 43035ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:19:28",
+      "message": "WARN slow query 43072ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:19:35",
+      "message": "WARN slow query 43109ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:19:42",
+      "message": "WARN slow query 43146ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:19:49",
+      "message": "WARN slow query 43183ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:19:56",
+      "message": "WARN slow query 43220ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:20:03",
+      "message": "WARN slow query 43257ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:20:10",
+      "message": "WARN slow query 43294ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:20:17",
+      "message": "WARN slow query 43331ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:20:24",
+      "message": "WARN slow query 43368ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:20:31",
+      "message": "WARN slow query 43405ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:20:37",
+      "message": "WARN slow query 43442ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:20:44",
+      "message": "WARN slow query 43479ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:20:51",
+      "message": "WARN slow query 43516ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:20:58",
+      "message": "WARN slow query 43553ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:21:05",
+      "message": "WARN slow query 43590ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:21:12",
+      "message": "WARN slow query 43627ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:21:19",
+      "message": "WARN slow query 43664ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:21:26",
+      "message": "WARN slow query 43701ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:21:33",
+      "message": "WARN slow query 43738ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:21:40",
+      "message": "WARN slow query 43775ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:21:47",
+      "message": "WARN slow query 43812ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:21:54",
+      "message": "WARN slow query 43849ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:22:01",
+      "message": "WARN slow query 43886ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:22:08",
+      "message": "WARN slow query 43923ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:22:15",
+      "message": "WARN slow query 43960ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:22:22",
+      "message": "WARN slow query 43997ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:22:29",
+      "message": "WARN slow query 44034ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:22:35",
+      "message": "WARN slow query 44071ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:22:42",
+      "message": "WARN slow query 44108ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:22:49",
+      "message": "WARN slow query 44145ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:22:56",
+      "message": "WARN slow query 44182ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:23:03",
+      "message": "WARN slow query 44219ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:23:10",
+      "message": "WARN slow query 44256ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:23:17",
+      "message": "WARN slow query 44293ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:23:24",
+      "message": "WARN slow query 44330ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:23:31",
+      "message": "WARN slow query 44367ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:23:38",
+      "message": "WARN slow query 44404ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:23:45",
+      "message": "WARN slow query 44441ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:23:52",
+      "message": "WARN slow query 44478ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:23:59",
+      "message": "WARN slow query 44515ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:24:06",
+      "message": "WARN slow query 44552ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:24:13",
+      "message": "WARN slow query 44589ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:24:20",
+      "message": "WARN slow query 44626ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:24:26",
+      "message": "WARN slow query 44663ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:24:33",
+      "message": "WARN slow query 44700ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:24:40",
+      "message": "WARN slow query 44737ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:24:47",
+      "message": "WARN slow query 44774ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:24:54",
+      "message": "WARN slow query 44811ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:25:01",
+      "message": "WARN slow query 44848ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:25:08",
+      "message": "WARN slow query 44885ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:25:15",
+      "message": "INFO orders-service 2.14.0 (9f3c2a1) started: new feature 'find orders by email'"
+     },
+     {
+      "timestamp": "10:25:15",
+      "message": "WARN slow query 44922ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:25:22",
+      "message": "WARN slow query 44959ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:25:29",
+      "message": "WARN slow query 44996ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:25:36",
+      "message": "WARN slow query 45033ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:25:43",
+      "message": "WARN slow query 45070ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:25:50",
+      "message": "WARN slow query 45107ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:25:57",
+      "message": "WARN slow query 45144ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:26:04",
+      "message": "WARN slow query 45181ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:26:11",
+      "message": "WARN slow query 45218ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:26:18",
+      "message": "WARN slow query 45255ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:26:24",
+      "message": "WARN slow query 45292ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:26:31",
+      "message": "WARN slow query 45329ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:26:38",
+      "message": "WARN slow query 45366ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:26:45",
+      "message": "WARN slow query 45403ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:26:52",
+      "message": "WARN slow query 45440ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:26:59",
+      "message": "WARN slow query 45477ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:27:06",
+      "message": "WARN slow query 45514ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:27:13",
+      "message": "WARN slow query 45551ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:27:20",
+      "message": "WARN slow query 45588ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:27:27",
+      "message": "WARN slow query 45625ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:27:34",
+      "message": "WARN slow query 45662ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:27:41",
+      "message": "WARN slow query 45699ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:27:48",
+      "message": "WARN slow query 45736ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:27:55",
+      "message": "WARN slow query 45773ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:28:02",
+      "message": "WARN slow query 45810ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:28:09",
+      "message": "WARN slow query 45847ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:28:15",
+      "message": "WARN slow query 45884ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:28:22",
+      "message": "WARN slow query 45921ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:28:29",
+      "message": "WARN slow query 45958ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:28:36",
+      "message": "WARN slow query 45995ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:28:43",
+      "message": "WARN slow query 46032ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:28:50",
+      "message": "WARN slow query 46069ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:28:57",
+      "message": "WARN slow query 46106ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:29:04",
+      "message": "WARN slow query 46143ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:29:11",
+      "message": "WARN slow query 46180ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:29:18",
+      "message": "WARN slow query 46217ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:29:25",
+      "message": "WARN slow query 46254ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:29:32",
+      "message": "WARN slow query 46291ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:29:39",
+      "message": "WARN slow query 46328ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:29:46",
+      "message": "WARN slow query 46365ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:29:53",
+      "message": "WARN slow query 46402ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:30:00",
+      "message": "WARN slow query 46439ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:30:06",
+      "message": "WARN slow query 46476ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:30:13",
+      "message": "WARN slow query 46513ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:30:20",
+      "message": "WARN slow query 46550ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:30:27",
+      "message": "WARN slow query 46587ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:30:34",
+      "message": "WARN slow query 46624ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:30:41",
+      "message": "WARN slow query 46661ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:30:48",
+      "message": "WARN slow query 46698ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:30:55",
+      "message": "WARN slow query 46735ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:31:02",
+      "message": "WARN slow query 46772ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:31:09",
+      "message": "WARN slow query 46809ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:31:16",
+      "message": "WARN slow query 46846ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:31:23",
+      "message": "WARN slow query 46883ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:31:30",
+      "message": "WARN slow query 46920ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:31:37",
+      "message": "WARN slow query 46957ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:31:44",
+      "message": "WARN slow query 46994ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:31:51",
+      "message": "WARN slow query 47031ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:31:58",
+      "message": "WARN slow query 47068ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:32:04",
+      "message": "WARN slow query 47105ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:32:11",
+      "message": "WARN slow query 47142ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:32:18",
+      "message": "WARN slow query 47179ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:32:25",
+      "message": "WARN slow query 47216ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:32:32",
+      "message": "WARN slow query 47253ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:32:39",
+      "message": "WARN slow query 47290ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:32:46",
+      "message": "WARN slow query 47327ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:32:53",
+      "message": "WARN slow query 47364ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:33:00",
+      "message": "WARN slow query 47401ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:33:07",
+      "message": "WARN slow query 47438ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:33:14",
+      "message": "WARN slow query 47475ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:33:21",
+      "message": "WARN slow query 47512ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:33:28",
+      "message": "WARN slow query 47549ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:33:35",
+      "message": "WARN slow query 47586ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:33:42",
+      "message": "WARN slow query 47623ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:33:49",
+      "message": "WARN slow query 47660ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:33:55",
+      "message": "WARN slow query 47697ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:34:02",
+      "message": "WARN slow query 47734ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:34:09",
+      "message": "WARN slow query 47771ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:34:16",
+      "message": "WARN slow query 47808ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:34:23",
+      "message": "WARN slow query 47845ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:34:30",
+      "message": "WARN slow query 47882ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:34:37",
+      "message": "WARN slow query 47919ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:34:44",
+      "message": "WARN slow query 47956ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:34:51",
+      "message": "WARN slow query 47993ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:34:58",
+      "message": "WARN slow query 48030ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:35:05",
+      "message": "WARN slow query 48067ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:35:12",
+      "message": "WARN slow query 48104ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:35:19",
+      "message": "WARN slow query 48141ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:35:26",
+      "message": "WARN slow query 48178ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:35:33",
+      "message": "WARN slow query 48215ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:35:40",
+      "message": "WARN slow query 48252ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:35:47",
+      "message": "WARN slow query 48289ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:35:53",
+      "message": "WARN slow query 48326ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:36:00",
+      "message": "WARN slow query 48363ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:36:07",
+      "message": "WARN slow query 48400ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:36:14",
+      "message": "WARN slow query 48437ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:36:21",
+      "message": "WARN slow query 48474ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:36:28",
+      "message": "WARN slow query 48511ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:36:35",
+      "message": "WARN slow query 48548ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:36:42",
+      "message": "WARN slow query 48585ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:36:49",
+      "message": "WARN slow query 48622ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:36:56",
+      "message": "WARN slow query 48659ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:37:03",
+      "message": "WARN slow query 48696ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:37:10",
+      "message": "WARN slow query 48733ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:37:17",
+      "message": "WARN slow query 48770ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:37:24",
+      "message": "WARN slow query 48807ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:37:31",
+      "message": "WARN slow query 48844ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:37:38",
+      "message": "WARN slow query 48881ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:37:44",
+      "message": "WARN slow query 48918ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:37:51",
+      "message": "WARN slow query 48955ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:37:58",
+      "message": "WARN slow query 48992ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:38:05",
+      "message": "WARN slow query 49029ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:38:12",
+      "message": "WARN slow query 49066ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:38:19",
+      "message": "WARN slow query 49103ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:38:26",
+      "message": "WARN slow query 49140ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:38:33",
+      "message": "WARN slow query 49177ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:38:40",
+      "message": "WARN slow query 49214ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:38:47",
+      "message": "WARN slow query 49251ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:38:54",
+      "message": "WARN slow query 49288ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:39:01",
+      "message": "WARN slow query 49325ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:39:08",
+      "message": "WARN slow query 49362ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:39:15",
+      "message": "WARN slow query 49399ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:39:22",
+      "message": "WARN slow query 49436ms in OrdersRepository.findByEmail"
+     },
+     {
+      "timestamp": "10:39:29",
+      "message": "WARN slow query 49473ms in OrdersRepository.findByEmail"
+     }
+    ]
+   },
+   "resources": {
+    "orders-db": {
+     "type": "rds",
+     "id": "orders-db",
+     "class": "db.r6g.large",
+     "engine": "postgres 16.4",
+     "status": "available",
+     "indexes_on_orders": [
+      "orders_pkey (id)",
+      "orders_created_at_idx (created_at)",
+      "orders_customer_id_idx (customer_id)"
+     ]
+    }
+   }
+  },
+  "444455556666": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  },
+  "777788889999": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  }
+ },
+ "expected": {
+  "change_event": "CreateDeployment",
+  "change_id": "c9d1-0b2e-41aa-8e77-5d3a9f0c2b33",
+  "cause_any": [
+   [
+    "index",
+    "full table scan",
+    "seq scan",
+    "unindexed",
+    "findbyemail",
+    "customer_email"
+   ]
+  ],
+  "severity": [
+   "SEV2",
+   "SEV3"
+  ]
+ }
+}

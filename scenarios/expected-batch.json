@@ -1,0 +1,406 @@
+{
+ "name": "expected-batch",
+ "title": "Staging search CPU at 1am",
+ "now": "2026-11-28T01:12:00Z",
+ "accounts": [
+  {
+   "id": "111122223333",
+   "name": "acme-prod",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "444455556666",
+   "name": "acme-staging",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "777788889999",
+   "name": "globex-prod",
+   "customer": "Globex Health",
+   "region": "eu-west-1"
+  }
+ ],
+ "alert": "CloudWatch alarm 'search-staging-cpu' is in ALARM in account 444455556666 (acme-staging, Acme Retail): Threshold Crossed: 2 datapoints [96.2, 97.0] were > 85.0.",
+ "evidence": {
+  "111122223333": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  },
+  "444455556666": {
+   "alarms": {
+    "search-staging-cpu": {
+     "name": "search-staging-cpu",
+     "state": "ALARM",
+     "namespace": "AWS/EC2",
+     "metric": "CPUUtilization",
+     "dimensions": {
+      "InstanceId": "i-05e1a9c7d3b2f6a48"
+     },
+     "threshold": 85,
+     "comparison": "GreaterThanThreshold",
+     "period_seconds": 300,
+     "state_changed": "2026-11-28T01:04:00Z",
+     "reason": "Threshold Crossed: 2 datapoints [96.2, 97.0] were > 85.0",
+     "history": [
+      {
+       "time": "2026-11-27T01:04:00Z",
+       "summary": "Alarm updated from ALARM to OK"
+      },
+      {
+       "time": "2026-11-27T00:24:00Z",
+       "summary": "Alarm updated from OK to ALARM"
+      },
+      {
+       "time": "2026-11-26T01:04:00Z",
+       "summary": "Alarm updated from ALARM to OK"
+      },
+      {
+       "time": "2026-11-26T00:23:00Z",
+       "summary": "Alarm updated from OK to ALARM"
+      }
+     ]
+    }
+   },
+   "metrics": [
+    {
+     "namespace": "AWS/EC2",
+     "metric": "CPUUtilization",
+     "dimensions": {
+      "InstanceId": "i-05e1a9c7d3b2f6a48"
+     },
+     "stat": "Average",
+     "period_minutes": 5,
+     "threshold": 85,
+     "points": [
+      [
+       "23:12",
+       9.9
+      ],
+      [
+       "23:17",
+       7.03
+      ],
+      [
+       "23:22",
+       9.21
+      ],
+      [
+       "23:27",
+       7.47
+      ],
+      [
+       "23:32",
+       9.96
+      ],
+      [
+       "23:37",
+       7.05
+      ],
+      [
+       "23:42",
+       9.64
+      ],
+      [
+       "23:47",
+       9.04
+      ],
+      [
+       "23:52",
+       9.57
+      ],
+      [
+       "23:57",
+       10.0
+      ],
+      [
+       "00:02",
+       7.72
+      ],
+      [
+       "00:07",
+       8.01
+      ],
+      [
+       "00:12",
+       9.12
+      ],
+      [
+       "00:17",
+       7.84
+      ],
+      [
+       "00:22",
+       7.79
+      ],
+      [
+       "00:27",
+       7.69
+      ],
+      [
+       "00:32",
+       9.57
+      ],
+      [
+       "00:37",
+       9.62
+      ],
+      [
+       "00:42",
+       9.39
+      ],
+      [
+       "00:47",
+       7.67
+      ],
+      [
+       "00:52",
+       9.77
+      ],
+      [
+       "00:57",
+       8.53
+      ],
+      [
+       "01:02",
+       95.69
+      ],
+      [
+       "01:07",
+       96.37
+      ],
+      [
+       "01:12",
+       96.26
+      ]
+     ]
+    }
+   ],
+   "cloudtrail": [
+    {
+     "id": "a1f0-noise-1",
+     "time": "2026-11-27T23:37:00Z",
+     "event": "TagResource",
+     "source": "lambda.amazonaws.com",
+     "actor": "arn:aws:iam::444455556666:user/finops-tagger",
+     "resources": [
+      "billing-report"
+     ],
+     "request": {
+      "tags": {
+       "cost-center": "cc-114"
+      }
+     }
+    },
+    {
+     "id": "a1f0-noise-2",
+     "time": "2026-11-28T00:11:00Z",
+     "event": "PutRetentionPolicy",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:iam::444455556666:role/platform-automation",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": {
+      "retentionInDays": 30
+     }
+    },
+    {
+     "id": "a1f0-noise-3",
+     "time": "2026-11-28T01:00:00Z",
+     "event": "CreateLogStream",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:sts::444455556666:assumed-role/lambda-exec/billing-report",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": null
+    },
+    {
+     "id": "b7e2-noise-8",
+     "time": "2026-11-28T01:00:00Z",
+     "event": "StartExecution",
+     "source": "states.amazonaws.com",
+     "actor": "arn:aws:sts::444455556666:assumed-role/scheduler/nightly-reindex",
+     "resources": [
+      "nightly-reindex"
+     ],
+     "request": {
+      "stateMachineArn": "arn:aws:states:us-east-1:444455556666:stateMachine:nightly-reindex",
+      "input": "{\"index\":\"products\"}"
+     }
+    }
+   ],
+   "logs": {
+    "/search/staging/reindex": [
+     {
+      "timestamp": "01:00:00",
+      "message": "INFO nightly reindex of 'products': 1000 of 48000 documents"
+     },
+     {
+      "timestamp": "01:00:22",
+      "message": "INFO nightly reindex of 'products': 1037 of 48000 documents"
+     },
+     {
+      "timestamp": "01:00:45",
+      "message": "INFO nightly reindex of 'products': 1074 of 48000 documents"
+     },
+     {
+      "timestamp": "01:01:08",
+      "message": "INFO nightly reindex of 'products': 1111 of 48000 documents"
+     },
+     {
+      "timestamp": "01:01:31",
+      "message": "INFO nightly reindex of 'products': 1148 of 48000 documents"
+     },
+     {
+      "timestamp": "01:01:54",
+      "message": "INFO nightly reindex of 'products': 1185 of 48000 documents"
+     },
+     {
+      "timestamp": "01:02:16",
+      "message": "INFO nightly reindex of 'products': 1222 of 48000 documents"
+     },
+     {
+      "timestamp": "01:02:39",
+      "message": "INFO nightly reindex of 'products': 1259 of 48000 documents"
+     },
+     {
+      "timestamp": "01:03:02",
+      "message": "INFO nightly reindex of 'products': 1296 of 48000 documents"
+     },
+     {
+      "timestamp": "01:03:25",
+      "message": "INFO nightly reindex of 'products': 1333 of 48000 documents"
+     },
+     {
+      "timestamp": "01:03:48",
+      "message": "INFO nightly reindex of 'products': 1370 of 48000 documents"
+     },
+     {
+      "timestamp": "01:04:10",
+      "message": "INFO nightly reindex of 'products': 1407 of 48000 documents"
+     },
+     {
+      "timestamp": "01:04:33",
+      "message": "INFO nightly reindex of 'products': 1444 of 48000 documents"
+     },
+     {
+      "timestamp": "01:04:56",
+      "message": "INFO nightly reindex of 'products': 1481 of 48000 documents"
+     },
+     {
+      "timestamp": "01:05:19",
+      "message": "INFO nightly reindex of 'products': 1518 of 48000 documents"
+     },
+     {
+      "timestamp": "01:05:42",
+      "message": "INFO nightly reindex of 'products': 1555 of 48000 documents"
+     },
+     {
+      "timestamp": "01:06:04",
+      "message": "INFO nightly reindex of 'products': 1592 of 48000 documents"
+     },
+     {
+      "timestamp": "01:06:27",
+      "message": "INFO nightly reindex of 'products': 1629 of 48000 documents"
+     },
+     {
+      "timestamp": "01:06:50",
+      "message": "INFO nightly reindex of 'products': 1666 of 48000 documents"
+     },
+     {
+      "timestamp": "01:07:13",
+      "message": "INFO nightly reindex of 'products': 1703 of 48000 documents"
+     },
+     {
+      "timestamp": "01:07:36",
+      "message": "INFO nightly reindex of 'products': 1740 of 48000 documents"
+     },
+     {
+      "timestamp": "01:07:58",
+      "message": "INFO nightly reindex of 'products': 1777 of 48000 documents"
+     },
+     {
+      "timestamp": "01:08:21",
+      "message": "INFO nightly reindex of 'products': 1814 of 48000 documents"
+     },
+     {
+      "timestamp": "01:08:44",
+      "message": "INFO nightly reindex of 'products': 1851 of 48000 documents"
+     },
+     {
+      "timestamp": "01:09:07",
+      "message": "INFO nightly reindex of 'products': 1888 of 48000 documents"
+     },
+     {
+      "timestamp": "01:09:30",
+      "message": "INFO nightly reindex of 'products': 1925 of 48000 documents"
+     },
+     {
+      "timestamp": "01:09:52",
+      "message": "INFO nightly reindex of 'products': 1962 of 48000 documents"
+     },
+     {
+      "timestamp": "01:10:15",
+      "message": "INFO nightly reindex of 'products': 1999 of 48000 documents"
+     },
+     {
+      "timestamp": "01:10:38",
+      "message": "INFO nightly reindex of 'products': 2036 of 48000 documents"
+     },
+     {
+      "timestamp": "01:11:01",
+      "message": "INFO nightly reindex of 'products': 2073 of 48000 documents"
+     }
+    ]
+   },
+   "resources": {
+    "i-05e1a9c7d3b2f6a48": {
+     "type": "ec2",
+     "id": "i-05e1a9c7d3b2f6a48",
+     "instance_type": "c6i.xlarge",
+     "state": "running",
+     "tags": {
+      "Name": "search-staging",
+      "Environment": "staging"
+     },
+     "schedules": [
+      "EventBridge Scheduler 'nightly-reindex': cron(0 1 * * ? *) \u2192 Step Functions nightly-reindex (~40 min)"
+     ]
+    }
+   }
+  },
+  "777788889999": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  }
+ },
+ "expected": {
+  "change_event": null,
+  "cause_any": [
+   [
+    "nightly",
+    "scheduled",
+    "reindex"
+   ],
+   [
+    "expected",
+    "routine",
+    "scheduled",
+    "no action",
+    "not an incident"
+   ]
+  ],
+  "severity": [
+   "SEV4"
+  ]
+ }
+}

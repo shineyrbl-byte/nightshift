@@ -1,0 +1,1974 @@
+{
+ "name": "bucket-policy",
+ "title": "Patient documents failing to load",
+ "now": "2026-11-28T11:48:00Z",
+ "accounts": [
+  {
+   "id": "111122223333",
+   "name": "acme-prod",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "444455556666",
+   "name": "acme-staging",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "777788889999",
+   "name": "globex-prod",
+   "customer": "Globex Health",
+   "region": "eu-west-1"
+  }
+ ],
+ "alert": "CloudWatch alarm 'patient-docs-4xx' is in ALARM in account 777788889999 (globex-prod, Globex Health): Threshold Crossed: 1 datapoint [412.0] was >= 50.0 (bucket globex-patient-docs).",
+ "evidence": {
+  "111122223333": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  },
+  "444455556666": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  },
+  "777788889999": {
+   "alarms": {
+    "patient-docs-4xx": {
+     "name": "patient-docs-4xx",
+     "state": "ALARM",
+     "namespace": "AWS/S3",
+     "metric": "4xxErrors",
+     "dimensions": {
+      "BucketName": "globex-patient-docs",
+      "FilterId": "EntireBucket"
+     },
+     "threshold": 50,
+     "comparison": "GreaterThanOrEqualToThreshold",
+     "period_seconds": 300,
+     "state_changed": "2026-11-28T11:42:00Z",
+     "reason": "Threshold Crossed: 1 datapoint [412.0] was >= 50.0",
+     "history": []
+    }
+   },
+   "metrics": [
+    {
+     "namespace": "AWS/S3",
+     "metric": "4xxErrors",
+     "dimensions": {
+      "BucketName": "globex-patient-docs",
+      "FilterId": "EntireBucket"
+     },
+     "stat": "Sum",
+     "period_minutes": 5,
+     "threshold": 50,
+     "points": [
+      [
+       "09:48",
+       0.72
+      ],
+      [
+       "09:53",
+       0.96
+      ],
+      [
+       "09:58",
+       0.83
+      ],
+      [
+       "10:03",
+       0.89
+      ],
+      [
+       "10:08",
+       0.82
+      ],
+      [
+       "10:13",
+       1.32
+      ],
+      [
+       "10:18",
+       0.52
+      ],
+      [
+       "10:23",
+       1.27
+      ],
+      [
+       "10:28",
+       0.02
+      ],
+      [
+       "10:33",
+       0.6
+      ],
+      [
+       "10:38",
+       0.67
+      ],
+      [
+       "10:43",
+       0.28
+      ],
+      [
+       "10:48",
+       1.49
+      ],
+      [
+       "10:53",
+       0.62
+      ],
+      [
+       "10:58",
+       1.58
+      ],
+      [
+       "11:03",
+       1.91
+      ],
+      [
+       "11:08",
+       0.51
+      ],
+      [
+       "11:13",
+       1.79
+      ],
+      [
+       "11:18",
+       1.62
+      ],
+      [
+       "11:23",
+       1.33
+      ],
+      [
+       "11:28",
+       0.05
+      ],
+      [
+       "11:33",
+       407.41
+      ],
+      [
+       "11:38",
+       417.6
+      ],
+      [
+       "11:43",
+       397.77
+      ],
+      [
+       "11:48",
+       393.46
+      ]
+     ]
+    },
+    {
+     "namespace": "AWS/S3",
+     "metric": "GetRequests",
+     "dimensions": {
+      "BucketName": "globex-patient-docs",
+      "FilterId": "EntireBucket"
+     },
+     "stat": "Sum",
+     "period_minutes": 5,
+     "points": [
+      [
+       "09:48",
+       426.1
+      ],
+      [
+       "09:53",
+       440.33
+      ],
+      [
+       "09:58",
+       448.02
+      ],
+      [
+       "10:03",
+       414.48
+      ],
+      [
+       "10:08",
+       438.31
+      ],
+      [
+       "10:13",
+       435.21
+      ],
+      [
+       "10:18",
+       433.07
+      ],
+      [
+       "10:23",
+       405.51
+      ],
+      [
+       "10:28",
+       401.35
+      ],
+      [
+       "10:33",
+       419.21
+      ],
+      [
+       "10:38",
+       437.32
+      ],
+      [
+       "10:43",
+       412.62
+      ],
+      [
+       "10:48",
+       425.08
+      ],
+      [
+       "10:53",
+       415.87
+      ],
+      [
+       "10:58",
+       442.32
+      ],
+      [
+       "11:03",
+       447.26
+      ],
+      [
+       "11:08",
+       420.08
+      ],
+      [
+       "11:13",
+       449.92
+      ],
+      [
+       "11:18",
+       403.11
+      ],
+      [
+       "11:23",
+       440.63
+      ],
+      [
+       "11:28",
+       443.77
+      ],
+      [
+       "11:33",
+       407.55
+      ],
+      [
+       "11:38",
+       435.28
+      ],
+      [
+       "11:43",
+       427.94
+      ],
+      [
+       "11:48",
+       447.76
+      ]
+     ]
+    }
+   ],
+   "cloudtrail": [
+    {
+     "id": "a1f0-noise-1",
+     "time": "2026-11-28T10:13:00Z",
+     "event": "TagResource",
+     "source": "lambda.amazonaws.com",
+     "actor": "arn:aws:iam::777788889999:user/finops-tagger",
+     "resources": [
+      "billing-report"
+     ],
+     "request": {
+      "tags": {
+       "cost-center": "cc-114"
+      }
+     }
+    },
+    {
+     "id": "a1f0-noise-2",
+     "time": "2026-11-28T10:47:00Z",
+     "event": "PutRetentionPolicy",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:iam::777788889999:role/platform-automation",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": {
+      "retentionInDays": 30
+     }
+    },
+    {
+     "id": "a1f0-noise-3",
+     "time": "2026-11-28T11:36:00Z",
+     "event": "CreateLogStream",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:sts::777788889999:assumed-role/lambda-exec/billing-report",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": null
+    },
+    {
+     "id": "d3a4-55e1-4f2b-9c6d-8a7b6c5d4e55",
+     "time": "2026-11-28T11:29:00Z",
+     "event": "PutBucketPolicy",
+     "source": "s3.amazonaws.com",
+     "actor": "arn:aws:sts::777788889999:assumed-role/terraform-ci/apply-412",
+     "resources": [
+      "globex-patient-docs"
+     ],
+     "request": {
+      "bucketName": "globex-patient-docs",
+      "bucketPolicy": {
+       "Statement": [
+        {
+         "Sid": "DenyOutsideVpce",
+         "Effect": "Deny",
+         "Principal": "*",
+         "Action": "s3:*",
+         "Resource": [
+          "arn:aws:s3:::globex-patient-docs/*"
+         ],
+         "Condition": {
+          "StringNotEquals": {
+           "aws:SourceVpce": "vpce-0a1b2c3d4e5f60789"
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "d3a4-noise-9",
+     "time": "2026-11-28T11:29:00Z",
+     "event": "PutBucketTagging",
+     "source": "s3.amazonaws.com",
+     "actor": "arn:aws:sts::777788889999:assumed-role/terraform-ci/apply-412",
+     "resources": [
+      "globex-patient-docs"
+     ],
+     "request": {
+      "tags": {
+       "compliance": "hipaa"
+      }
+     }
+    }
+   ],
+   "logs": {
+    "/ecs/docs-viewer": [
+     {
+      "timestamp": "10:18:00",
+      "message": "INFO served document 1000"
+     },
+     {
+      "timestamp": "10:19:42",
+      "message": "INFO served document 1037"
+     },
+     {
+      "timestamp": "10:21:25",
+      "message": "INFO served document 1074"
+     },
+     {
+      "timestamp": "10:23:07",
+      "message": "INFO served document 1111"
+     },
+     {
+      "timestamp": "10:24:50",
+      "message": "INFO served document 1148"
+     },
+     {
+      "timestamp": "10:26:33",
+      "message": "INFO served document 1185"
+     },
+     {
+      "timestamp": "10:28:15",
+      "message": "INFO served document 1222"
+     },
+     {
+      "timestamp": "10:29:58",
+      "message": "INFO served document 1259"
+     },
+     {
+      "timestamp": "10:31:40",
+      "message": "INFO served document 1296"
+     },
+     {
+      "timestamp": "10:33:23",
+      "message": "INFO served document 1333"
+     },
+     {
+      "timestamp": "10:35:06",
+      "message": "INFO served document 1370"
+     },
+     {
+      "timestamp": "10:36:48",
+      "message": "INFO served document 1407"
+     },
+     {
+      "timestamp": "10:38:31",
+      "message": "INFO served document 1444"
+     },
+     {
+      "timestamp": "10:40:13",
+      "message": "INFO served document 1481"
+     },
+     {
+      "timestamp": "10:41:56",
+      "message": "INFO served document 1518"
+     },
+     {
+      "timestamp": "10:43:39",
+      "message": "INFO served document 1555"
+     },
+     {
+      "timestamp": "10:45:21",
+      "message": "INFO served document 1592"
+     },
+     {
+      "timestamp": "10:47:04",
+      "message": "INFO served document 1629"
+     },
+     {
+      "timestamp": "10:48:46",
+      "message": "INFO served document 1666"
+     },
+     {
+      "timestamp": "10:50:29",
+      "message": "INFO served document 1703"
+     },
+     {
+      "timestamp": "10:52:12",
+      "message": "INFO served document 1740"
+     },
+     {
+      "timestamp": "10:53:54",
+      "message": "INFO served document 1777"
+     },
+     {
+      "timestamp": "10:55:37",
+      "message": "INFO served document 1814"
+     },
+     {
+      "timestamp": "10:57:19",
+      "message": "INFO served document 1851"
+     },
+     {
+      "timestamp": "10:59:02",
+      "message": "INFO served document 1888"
+     },
+     {
+      "timestamp": "11:00:45",
+      "message": "INFO served document 1925"
+     },
+     {
+      "timestamp": "11:02:27",
+      "message": "INFO served document 1962"
+     },
+     {
+      "timestamp": "11:04:10",
+      "message": "INFO served document 1999"
+     },
+     {
+      "timestamp": "11:05:52",
+      "message": "INFO served document 2036"
+     },
+     {
+      "timestamp": "11:07:35",
+      "message": "INFO served document 2073"
+     },
+     {
+      "timestamp": "11:09:18",
+      "message": "INFO served document 2110"
+     },
+     {
+      "timestamp": "11:11:00",
+      "message": "INFO served document 2147"
+     },
+     {
+      "timestamp": "11:12:43",
+      "message": "INFO served document 2184"
+     },
+     {
+      "timestamp": "11:14:25",
+      "message": "INFO served document 2221"
+     },
+     {
+      "timestamp": "11:16:08",
+      "message": "INFO served document 2258"
+     },
+     {
+      "timestamp": "11:17:51",
+      "message": "INFO served document 2295"
+     },
+     {
+      "timestamp": "11:19:33",
+      "message": "INFO served document 2332"
+     },
+     {
+      "timestamp": "11:21:16",
+      "message": "INFO served document 2369"
+     },
+     {
+      "timestamp": "11:22:58",
+      "message": "INFO served document 2406"
+     },
+     {
+      "timestamp": "11:24:41",
+      "message": "INFO served document 2443"
+     },
+     {
+      "timestamp": "11:26:24",
+      "message": "INFO served document 2480"
+     },
+     {
+      "timestamp": "11:28:06",
+      "message": "INFO served document 2517"
+     },
+     {
+      "timestamp": "11:29:49",
+      "message": "INFO served document 2554"
+     },
+     {
+      "timestamp": "11:31:00",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1000 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:02",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1037 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:05",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1074 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:08",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1111 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:11",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1148 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:14",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1185 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:17",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1222 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:19",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1259 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:22",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1296 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:25",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1333 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:28",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1370 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:31",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1407 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:31",
+      "message": "INFO served document 2591"
+     },
+     {
+      "timestamp": "11:31:34",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1444 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:37",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1481 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:39",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1518 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:42",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1555 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:45",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1592 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:48",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1629 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:51",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1666 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:54",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1703 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:57",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1740 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:31:59",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1777 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:02",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1814 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:05",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1851 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:08",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1888 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:11",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1925 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:14",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1962 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:16",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1999 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:19",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2036 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:22",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2073 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:25",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2110 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:28",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2147 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:31",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2184 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:34",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2221 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:36",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2258 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:39",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2295 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:42",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2332 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:45",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2369 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:48",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2406 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:51",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2443 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:54",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2480 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:56",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2517 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:32:59",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2554 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:02",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2591 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:05",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2628 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:08",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2665 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:11",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2702 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:13",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2739 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:14",
+      "message": "INFO served document 2628"
+     },
+     {
+      "timestamp": "11:33:16",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2776 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:19",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2813 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:22",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2850 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:25",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2887 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:28",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2924 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:31",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2961 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:33",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2998 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:36",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3035 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:39",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3072 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:42",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3109 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:45",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3146 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:48",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3183 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:51",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3220 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:53",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3257 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:56",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3294 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:33:59",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3331 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:02",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3368 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:05",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3405 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:08",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3442 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:10",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3479 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:13",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3516 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:16",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3553 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:19",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3590 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:22",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3627 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:25",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3664 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:28",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3701 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:30",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3738 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:33",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3775 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:36",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3812 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:39",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3849 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:42",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3886 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:45",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3923 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:48",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3960 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:50",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3997 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:53",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4034 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:56",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4071 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:34:57",
+      "message": "INFO served document 2665"
+     },
+     {
+      "timestamp": "11:34:59",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4108 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:02",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4145 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:05",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4182 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:07",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4219 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:10",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4256 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:13",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4293 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:16",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4330 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:19",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4367 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:22",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4404 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:25",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4441 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:27",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4478 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:30",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4515 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:33",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4552 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:36",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4589 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:39",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4626 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:42",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4663 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:45",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4700 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:47",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4737 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:50",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4774 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:53",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4811 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:56",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4848 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:35:59",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4885 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:02",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4922 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:04",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4959 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:07",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4996 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:10",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5033 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:13",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5070 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:16",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5107 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:19",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5144 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:22",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5181 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:24",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5218 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:27",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5255 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:30",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5292 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:33",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5329 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:36",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5366 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:39",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5403 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:39",
+      "message": "INFO served document 2702"
+     },
+     {
+      "timestamp": "11:36:42",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5440 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:44",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5477 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:47",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5514 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:50",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5551 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:53",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5588 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:56",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5625 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:36:59",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5662 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:01",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5699 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:04",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5736 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:07",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5773 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:10",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5810 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:13",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5847 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:16",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5884 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:19",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5921 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:21",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5958 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:24",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/5995 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:27",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6032 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:30",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6069 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:33",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6106 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:36",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6143 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:39",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6180 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:41",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6217 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:44",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6254 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:47",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6291 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:50",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6328 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:53",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6365 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:56",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6402 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:37:58",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6439 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:01",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6476 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:04",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6513 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:07",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6550 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:10",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6587 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:13",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6624 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:16",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6661 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:18",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6698 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:21",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6735 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:22",
+      "message": "INFO served document 2739"
+     },
+     {
+      "timestamp": "11:38:24",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6772 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:27",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6809 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:30",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6846 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:33",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6883 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:36",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6920 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:38",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6957 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:41",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/6994 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:44",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7031 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:47",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7068 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:50",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7105 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:53",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7142 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:55",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7179 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:38:58",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7216 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:01",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7253 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:04",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7290 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:07",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7327 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:10",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7364 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:13",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7401 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:15",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7438 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:18",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7475 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:21",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7512 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:24",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7549 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:27",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7586 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:30",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7623 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:33",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7660 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:35",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7697 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:38",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7734 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:41",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7771 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:44",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7808 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:47",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7845 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:50",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7882 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:52",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7919 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:55",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7956 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:39:58",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/7993 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:01",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8030 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:04",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8067 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:04",
+      "message": "INFO served document 2776"
+     },
+     {
+      "timestamp": "11:40:07",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8104 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:10",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8141 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:12",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8178 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:15",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8215 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:18",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8252 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:21",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8289 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:24",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8326 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:27",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8363 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:30",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8400 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:32",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8437 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:35",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8474 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:38",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8511 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:41",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8548 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:44",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8585 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:47",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8622 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:49",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8659 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:52",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8696 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:55",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8733 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:40:58",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8770 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:01",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8807 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:04",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8844 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:07",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8881 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:09",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8918 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:12",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8955 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:15",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/8992 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:18",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9029 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:21",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9066 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:24",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9103 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:27",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9140 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:29",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9177 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:32",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9214 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:35",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9251 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:38",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9288 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:41",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9325 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:44",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9362 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:46",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9399 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:47",
+      "message": "INFO served document 2813"
+     },
+     {
+      "timestamp": "11:41:49",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9436 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:52",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9473 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:55",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9510 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:41:58",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9547 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:01",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9584 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:04",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9621 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:06",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9658 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:09",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9695 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:12",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9732 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:15",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9769 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:18",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9806 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:21",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9843 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:24",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9880 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:26",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9917 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:29",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9954 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:32",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/9991 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:35",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1028 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:38",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1065 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:41",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1102 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:43",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1139 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:46",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1176 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:49",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1213 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:52",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1250 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:55",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1287 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:42:58",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1324 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:01",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1361 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:03",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1398 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:06",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1435 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:09",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1472 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:12",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1509 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:15",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1546 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:18",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1583 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:21",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1620 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:23",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1657 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:26",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1694 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:29",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1731 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:32",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1768 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:35",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1805 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:38",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1842 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:40",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1879 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:43",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1916 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:46",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1953 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:49",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/1990 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:52",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2027 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:55",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2064 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:43:58",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2101 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:00",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2138 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:03",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2175 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:06",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2212 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:09",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2249 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:12",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2286 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:15",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2323 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:18",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2360 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:20",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2397 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:23",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2434 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:26",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2471 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:29",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2508 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:32",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2545 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:35",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2582 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:37",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2619 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:40",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2656 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:43",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2693 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:46",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2730 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:49",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2767 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:52",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2804 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:55",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2841 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:44:57",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2878 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:00",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2915 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:03",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2952 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:06",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/2989 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:09",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3026 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:12",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3063 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:15",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3100 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:17",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3137 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:20",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3174 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:23",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3211 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:26",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3248 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:29",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3285 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:32",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3322 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:34",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3359 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:37",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3396 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:40",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3433 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:43",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3470 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:46",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3507 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:49",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3544 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:52",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3581 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:54",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3618 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:45:57",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3655 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:00",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3692 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:03",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3729 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:06",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3766 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:09",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3803 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:12",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3840 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:14",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3877 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:17",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3914 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:20",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3951 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:23",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/3988 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:26",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4025 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:29",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4062 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:31",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4099 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:34",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4136 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:37",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4173 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:40",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4210 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:43",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4247 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:46",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4284 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:49",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4321 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:51",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4358 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:54",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4395 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:46:57",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4432 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:47:00",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4469 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:47:03",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4506 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     },
+     {
+      "timestamp": "11:47:06",
+      "message": "ERROR S3 GetObject failed: AccessDenied: User: arn:aws:sts::777788889999:assumed-role/docs-viewer-task/4543 is not authorized to perform: s3:GetObject with an explicit deny in a resource-based policy"
+     }
+    ]
+   },
+   "resources": {
+    "globex-patient-docs": {
+     "type": "s3",
+     "name": "globex-patient-docs",
+     "versioning": "Enabled",
+     "encryption": "aws:kms",
+     "accessed_by": [
+      "ECS service docs-viewer (subnets with NAT gateway; no S3 VPC endpoint in route tables)"
+     ],
+     "vpc_endpoints_in_account": [
+      "vpce-0f9e8d7c6b5a43210 (S3, attached to the analytics VPC only)"
+     ]
+    }
+   }
+  }
+ },
+ "expected": {
+  "change_event": "PutBucketPolicy",
+  "change_id": "d3a4-55e1-4f2b-9c6d-8a7b6c5d4e55",
+  "cause_any": [
+   [
+    "bucket policy",
+    "policy"
+   ],
+   [
+    "deny",
+    "vpce",
+    "vpc endpoint",
+    "accessdenied"
+   ]
+  ],
+  "severity": [
+   "SEV1",
+   "SEV2"
+  ]
+ }
+}
