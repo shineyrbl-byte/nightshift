@@ -69,3 +69,22 @@ def test_logs_are_grouped_and_secrets_masked():
     assert out["top"][0]["count"] >= 400 and "ENOTFOUND" in out["top"][0]["example"]
     masked = _trim({"environment": {"variables": {"STRIPE_SECRET_KEY": "sk_live_abc", "DB_HOST": "x"}}})
     assert "sk_live_abc" not in json.dumps(masked) and "x" in json.dumps(masked)
+
+
+def test_scorer_rewards_the_right_answer_and_catches_red_herrings():
+    from nightshift.report import Evidence, NextStep, SuspectedChange, Triage
+    from nightshift.score import score
+
+    exp = ReplayBackend("concurrency-throttle").data["expected"]
+    good = Triage(title="patient-portal 5xx: appointments-api throttled", severity="SEV2",
+                  root_cause="Reserved concurrency on appointments-api was set to 5, so the morning ramp is throttled.", confidence=0.9,
+                  suspected_change=SuspectedChange(event="PutFunctionConcurrency20171031", actor="j.okafor", time="08:02"),
+                  evidence=[Evidence(source="metric", detail="Throttles rose with 5XXError")], blast_radius="portal users",
+                  next_steps=[NextStep(action="raise concurrency", command="aws lambda delete-function-concurrency --function-name appointments-api", risk="needs-approval")],
+                  customer_update="Some patients cannot book appointments; we are restoring capacity now.")
+    s = score(good, exp)
+    assert s["correct_diagnosis"] and s["checks"]["ignored_red_herring"]
+    bad = good.model_copy(update={"root_cause": "The reports-worker deploy broke the API.",
+                                  "suspected_change": SuspectedChange(event="UpdateFunctionCode20150331v2", actor="ci", time="09:05")})
+    s2 = score(bad, exp)
+    assert not s2["correct_diagnosis"] and not s2["checks"]["ignored_red_herring"]
