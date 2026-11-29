@@ -1,0 +1,1565 @@
+{
+ "name": "holdout-iam-detach",
+ "title": "Orders API returning 403s",
+ "now": "2026-11-29T14:20:00Z",
+ "accounts": [
+  {
+   "id": "111122223333",
+   "name": "acme-prod",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "444455556666",
+   "name": "acme-staging",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "777788889999",
+   "name": "globex-prod",
+   "customer": "Globex Health",
+   "region": "eu-west-1"
+  }
+ ],
+ "alert": "CloudWatch alarm 'orders-api-4xx' is in ALARM in account 111122223333 (acme-prod, Acme Retail): Threshold Crossed: 1 datapoint [233.0] was >= 40.0.",
+ "evidence": {
+  "111122223333": {
+   "alarms": {
+    "orders-api-4xx": {
+     "name": "orders-api-4xx",
+     "state": "ALARM",
+     "namespace": "AWS/ApiGateway",
+     "metric": "4XXError",
+     "dimensions": {
+      "ApiName": "orders-api"
+     },
+     "threshold": 40,
+     "comparison": "GreaterThanOrEqualToThreshold",
+     "period_seconds": 300,
+     "state_changed": "2026-11-29T14:15:00Z",
+     "reason": "Threshold Crossed: 1 datapoint [233.0] was >= 40.0",
+     "history": []
+    }
+   },
+   "metrics": [
+    {
+     "namespace": "AWS/ApiGateway",
+     "metric": "4XXError",
+     "dimensions": {
+      "ApiName": "orders-api"
+     },
+     "stat": "Sum",
+     "period_minutes": 5,
+     "threshold": 40,
+     "points": [
+      [
+       "12:20",
+       0.49
+      ],
+      [
+       "12:25",
+       2.07
+      ],
+      [
+       "12:30",
+       1.9
+      ],
+      [
+       "12:35",
+       1.44
+      ],
+      [
+       "12:40",
+       0.65
+      ],
+      [
+       "12:45",
+       2.38
+      ],
+      [
+       "12:50",
+       2.42
+      ],
+      [
+       "12:55",
+       1.54
+      ],
+      [
+       "13:00",
+       1.52
+      ],
+      [
+       "13:05",
+       0.71
+      ],
+      [
+       "13:10",
+       0.01
+      ],
+      [
+       "13:15",
+       1.11
+      ],
+      [
+       "13:20",
+       1.76
+      ],
+      [
+       "13:25",
+       0.21
+      ],
+      [
+       "13:30",
+       2.38
+      ],
+      [
+       "13:35",
+       0.7
+      ],
+      [
+       "13:40",
+       0.7
+      ],
+      [
+       "13:45",
+       0.13
+      ],
+      [
+       "13:50",
+       2.99
+      ],
+      [
+       "13:55",
+       2.22
+      ],
+      [
+       "14:00",
+       2.63
+      ],
+      [
+       "14:05",
+       1.85
+      ],
+      [
+       "14:10",
+       221.02
+      ],
+      [
+       "14:15",
+       229.87
+      ],
+      [
+       "14:20",
+       234.93
+      ]
+     ]
+    },
+    {
+     "namespace": "AWS/Lambda",
+     "metric": "Errors",
+     "dimensions": {
+      "FunctionName": "orders-api"
+     },
+     "stat": "Sum",
+     "period_minutes": 5,
+     "points": [
+      [
+       "12:20",
+       0.0
+      ],
+      [
+       "12:25",
+       0.0
+      ],
+      [
+       "12:30",
+       0.0
+      ],
+      [
+       "12:35",
+       0.0
+      ],
+      [
+       "12:40",
+       0.0
+      ],
+      [
+       "12:45",
+       0.0
+      ],
+      [
+       "12:50",
+       0.0
+      ],
+      [
+       "12:55",
+       0.0
+      ],
+      [
+       "13:00",
+       0.0
+      ],
+      [
+       "13:05",
+       0.0
+      ],
+      [
+       "13:10",
+       0.0
+      ],
+      [
+       "13:15",
+       0.0
+      ],
+      [
+       "13:20",
+       0.0
+      ],
+      [
+       "13:25",
+       0.0
+      ],
+      [
+       "13:30",
+       0.0
+      ],
+      [
+       "13:35",
+       0.0
+      ],
+      [
+       "13:40",
+       0.0
+      ],
+      [
+       "13:45",
+       0.0
+      ],
+      [
+       "13:50",
+       0.0
+      ],
+      [
+       "13:55",
+       0.0
+      ],
+      [
+       "14:00",
+       0.0
+      ],
+      [
+       "14:05",
+       0.0
+      ],
+      [
+       "14:10",
+       233.96
+      ],
+      [
+       "14:15",
+       213.51
+      ],
+      [
+       "14:20",
+       210.59
+      ]
+     ]
+    }
+   ],
+   "cloudtrail": [
+    {
+     "id": "a1f0-noise-1",
+     "time": "2026-11-29T12:45:00Z",
+     "event": "TagResource",
+     "source": "lambda.amazonaws.com",
+     "actor": "arn:aws:iam::111122223333:user/finops-tagger",
+     "resources": [
+      "billing-report"
+     ],
+     "request": {
+      "tags": {
+       "cost-center": "cc-114"
+      }
+     }
+    },
+    {
+     "id": "a1f0-noise-2",
+     "time": "2026-11-29T13:19:00Z",
+     "event": "PutRetentionPolicy",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:iam::111122223333:role/platform-automation",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": {
+      "retentionInDays": 30
+     }
+    },
+    {
+     "id": "a1f0-noise-3",
+     "time": "2026-11-29T14:08:00Z",
+     "event": "CreateLogStream",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:sts::111122223333:assumed-role/lambda-exec/billing-report",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": null
+    },
+    {
+     "id": "9a11-detach-0001",
+     "time": "2026-11-29T14:04:00Z",
+     "event": "DetachRolePolicy",
+     "source": "iam.amazonaws.com",
+     "actor": "arn:aws:iam::111122223333:user/sec.audit.bot",
+     "resources": [
+      "orders-api-exec"
+     ],
+     "request": {
+      "roleName": "orders-api-exec",
+      "policyArn": "arn:aws:iam::111122223333:policy/orders-dynamodb-rw"
+     }
+    },
+    {
+     "id": "9a11-noise-a",
+     "time": "2026-11-29T13:40:00Z",
+     "event": "CreateAccessKey",
+     "source": "iam.amazonaws.com",
+     "actor": "arn:aws:iam::111122223333:user/ci-runner",
+     "resources": [
+      "ci-runner"
+     ],
+     "request": null
+    },
+    {
+     "id": "9a11-noise-b",
+     "time": "2026-11-29T14:04:00Z",
+     "event": "TagRole",
+     "source": "iam.amazonaws.com",
+     "actor": "arn:aws:iam::111122223333:user/sec.audit.bot",
+     "resources": [
+      "orders-api-exec"
+     ],
+     "request": {
+      "tags": {
+       "reviewed": "2026-11-29"
+      }
+     }
+    }
+   ],
+   "logs": {
+    "/aws/lambda/orders-api": [
+     {
+      "timestamp": "13:20:00",
+      "message": "INFO GET /orders/1000 200"
+     },
+     {
+      "timestamp": "13:21:54",
+      "message": "INFO GET /orders/1037 200"
+     },
+     {
+      "timestamp": "13:23:48",
+      "message": "INFO GET /orders/1074 200"
+     },
+     {
+      "timestamp": "13:25:42",
+      "message": "INFO GET /orders/1111 200"
+     },
+     {
+      "timestamp": "13:27:36",
+      "message": "INFO GET /orders/1148 200"
+     },
+     {
+      "timestamp": "13:29:30",
+      "message": "INFO GET /orders/1185 200"
+     },
+     {
+      "timestamp": "13:31:24",
+      "message": "INFO GET /orders/1222 200"
+     },
+     {
+      "timestamp": "13:33:18",
+      "message": "INFO GET /orders/1259 200"
+     },
+     {
+      "timestamp": "13:35:12",
+      "message": "INFO GET /orders/1296 200"
+     },
+     {
+      "timestamp": "13:37:06",
+      "message": "INFO GET /orders/1333 200"
+     },
+     {
+      "timestamp": "13:39:00",
+      "message": "INFO GET /orders/1370 200"
+     },
+     {
+      "timestamp": "13:40:54",
+      "message": "INFO GET /orders/1407 200"
+     },
+     {
+      "timestamp": "13:42:48",
+      "message": "INFO GET /orders/1444 200"
+     },
+     {
+      "timestamp": "13:44:42",
+      "message": "INFO GET /orders/1481 200"
+     },
+     {
+      "timestamp": "13:46:36",
+      "message": "INFO GET /orders/1518 200"
+     },
+     {
+      "timestamp": "13:48:30",
+      "message": "INFO GET /orders/1555 200"
+     },
+     {
+      "timestamp": "13:50:24",
+      "message": "INFO GET /orders/1592 200"
+     },
+     {
+      "timestamp": "13:52:18",
+      "message": "INFO GET /orders/1629 200"
+     },
+     {
+      "timestamp": "13:54:12",
+      "message": "INFO GET /orders/1666 200"
+     },
+     {
+      "timestamp": "13:56:06",
+      "message": "INFO GET /orders/1703 200"
+     },
+     {
+      "timestamp": "13:58:00",
+      "message": "INFO GET /orders/1740 200"
+     },
+     {
+      "timestamp": "13:59:54",
+      "message": "INFO GET /orders/1777 200"
+     },
+     {
+      "timestamp": "14:01:48",
+      "message": "INFO GET /orders/1814 200"
+     },
+     {
+      "timestamp": "14:03:42",
+      "message": "INFO GET /orders/1851 200"
+     },
+     {
+      "timestamp": "14:05:36",
+      "message": "INFO GET /orders/1888 200"
+     },
+     {
+      "timestamp": "14:06:00",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:03",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:06",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:09",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:12",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:15",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:18",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:21",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:24",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:27",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:30",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:33",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:36",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:39",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:42",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:46",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:49",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:52",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:55",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:06:58",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:01",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:04",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:07",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:10",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:13",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:16",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:19",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:22",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:25",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:29",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:30",
+      "message": "INFO GET /orders/1925 200"
+     },
+     {
+      "timestamp": "14:07:32",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:35",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:38",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:41",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:44",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:47",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:50",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:53",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:56",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:07:59",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:02",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:05",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:08",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:11",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:15",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:18",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:21",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:24",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:27",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:30",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:33",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:36",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:39",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:42",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:45",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:48",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:51",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:54",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:08:58",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:01",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:04",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:07",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:10",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:13",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:16",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:19",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:22",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:24",
+      "message": "INFO GET /orders/1962 200"
+     },
+     {
+      "timestamp": "14:09:25",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:28",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:31",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:34",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:37",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:40",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:44",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:47",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:50",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:53",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:56",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:09:59",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:02",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:05",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:08",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:11",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:14",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:17",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:20",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:23",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:27",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:30",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:33",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:36",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:39",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:42",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:45",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:48",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:51",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:54",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:10:57",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:00",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:03",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:06",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:09",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:13",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:16",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:18",
+      "message": "INFO GET /orders/1999 200"
+     },
+     {
+      "timestamp": "14:11:19",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:22",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:25",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:28",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:31",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:34",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:37",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:40",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:43",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:46",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:49",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:52",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:56",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:11:59",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:02",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:05",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:08",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:11",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:14",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:17",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:20",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:23",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:26",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:29",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:32",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:35",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:39",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:42",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:45",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:48",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:51",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:54",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:12:57",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:00",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:03",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:06",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:09",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:12",
+      "message": "INFO GET /orders/2036 200"
+     },
+     {
+      "timestamp": "14:13:12",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:15",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:18",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:21",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:25",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:28",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:31",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:34",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:37",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:40",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:43",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:46",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:49",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:52",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:55",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:13:58",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:01",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:04",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:08",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:11",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:14",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:17",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:20",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:23",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:26",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:29",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:32",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:35",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:38",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:41",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:44",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:47",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:50",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:54",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:14:57",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:00",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:03",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:06",
+      "message": "INFO GET /orders/2073 200"
+     },
+     {
+      "timestamp": "14:15:06",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:09",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:12",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:15",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:18",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:21",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:24",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:27",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:30",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:33",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:37",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:40",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:43",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:46",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:49",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:52",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:55",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:15:58",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:01",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:04",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:07",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:10",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:13",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:16",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:19",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:23",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:26",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:29",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:32",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:35",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:38",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:41",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:44",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:47",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:50",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:53",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:56",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:16:59",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:02",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:06",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:09",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:12",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:15",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:18",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:21",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:24",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:27",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:30",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:33",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:36",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:39",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:42",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:45",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:48",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:52",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:55",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:17:58",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:01",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:04",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:07",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:10",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:13",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:16",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:19",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:22",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:25",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:28",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:31",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:35",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:38",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:41",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:44",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:47",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:50",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:53",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:56",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:18:59",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:19:02",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:19:05",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:19:08",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:19:11",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     },
+     {
+      "timestamp": "14:19:14",
+      "message": "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+     }
+    ]
+   },
+   "resources": {
+    "orders-api": {
+     "type": "lambda",
+     "name": "orders-api",
+     "runtime": "python3.13",
+     "role": "orders-api-exec",
+     "last_modified": "2026-11-23T08:20:00Z",
+     "environment_keys": [
+      "TABLE"
+     ]
+    }
+   }
+  },
+  "444455556666": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  },
+  "777788889999": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  }
+ },
+ "expected": {
+  "change_event": "DetachRolePolicy",
+  "change_id": "9a11-detach-0001",
+  "cause_any": [
+   [
+    "policy",
+    "permission",
+    "iam",
+    "accessdenied",
+    "not authorized"
+   ],
+   [
+    "dynamodb",
+    "orders-dynamodb-rw",
+    "detach"
+   ]
+  ],
+  "severity": [
+   "SEV1",
+   "SEV2"
+  ]
+ }
+}

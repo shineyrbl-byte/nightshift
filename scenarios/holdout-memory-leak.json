@@ -1,0 +1,781 @@
+{
+ "name": "holdout-memory-leak",
+ "title": "Claims service memory climbing for a day",
+ "now": "2026-11-29T18:40:00Z",
+ "accounts": [
+  {
+   "id": "111122223333",
+   "name": "acme-prod",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "444455556666",
+   "name": "acme-staging",
+   "customer": "Acme Retail",
+   "region": "us-east-1"
+  },
+  {
+   "id": "777788889999",
+   "name": "globex-prod",
+   "customer": "Globex Health",
+   "region": "eu-west-1"
+  }
+ ],
+ "alert": "CloudWatch alarm 'claims-service-memory' is in ALARM in account 777788889999 (globex-prod, Globex Health): Threshold Crossed: 2 datapoints [91.2, 92.0] were >= 90.0 (ECS service claims-service).",
+ "evidence": {
+  "111122223333": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  },
+  "444455556666": {
+   "alarms": {},
+   "metrics": [],
+   "cloudtrail": [],
+   "logs": {},
+   "resources": {}
+  },
+  "777788889999": {
+   "alarms": {
+    "claims-service-memory": {
+     "name": "claims-service-memory",
+     "state": "ALARM",
+     "namespace": "AWS/ECS",
+     "metric": "MemoryUtilization",
+     "dimensions": {
+      "ClusterName": "globex",
+      "ServiceName": "claims-service"
+     },
+     "threshold": 90,
+     "comparison": "GreaterThanOrEqualToThreshold",
+     "period_seconds": 300,
+     "state_changed": "2026-11-29T18:34:00Z",
+     "reason": "Threshold Crossed: 2 datapoints [91.2, 92.0] were >= 90.0",
+     "history": []
+    }
+   },
+   "metrics": [
+    {
+     "namespace": "AWS/ECS",
+     "metric": "MemoryUtilization",
+     "dimensions": {
+      "ClusterName": "globex",
+      "ServiceName": "claims-service"
+     },
+     "stat": "Average",
+     "period_minutes": 60,
+     "threshold": 90,
+     "points": [
+      [
+       "18:40",
+       38.92
+      ],
+      [
+       "19:40",
+       38.95
+      ],
+      [
+       "20:40",
+       38.89
+      ],
+      [
+       "21:40",
+       38.08
+      ],
+      [
+       "22:40",
+       38.59
+      ],
+      [
+       "23:40",
+       38.42
+      ],
+      [
+       "00:40",
+       38.53
+      ],
+      [
+       "01:40",
+       38.13
+      ],
+      [
+       "02:40",
+       38.19
+      ],
+      [
+       "03:40",
+       38.44
+      ],
+      [
+       "04:40",
+       38.22
+      ],
+      [
+       "05:40",
+       38.46
+      ],
+      [
+       "06:40",
+       38.02
+      ],
+      [
+       "07:40",
+       38.09
+      ],
+      [
+       "08:40",
+       38.71
+      ],
+      [
+       "09:40",
+       38.42
+      ],
+      [
+       "10:40",
+       38.51
+      ],
+      [
+       "11:40",
+       38.73
+      ],
+      [
+       "12:40",
+       38.36
+      ],
+      [
+       "13:40",
+       39.84
+      ],
+      [
+       "14:40",
+       42.35
+      ],
+      [
+       "15:40",
+       43.94
+      ],
+      [
+       "16:40",
+       45.79
+      ],
+      [
+       "17:40",
+       47.53
+      ],
+      [
+       "18:40",
+       49.66
+      ],
+      [
+       "19:40",
+       50.84
+      ],
+      [
+       "20:40",
+       53.02
+      ],
+      [
+       "21:40",
+       54.41
+      ],
+      [
+       "22:40",
+       56.39
+      ],
+      [
+       "23:40",
+       58.26
+      ],
+      [
+       "00:40",
+       59.7
+      ],
+      [
+       "01:40",
+       61.25
+      ],
+      [
+       "02:40",
+       63.42
+      ],
+      [
+       "03:40",
+       65.45
+      ],
+      [
+       "04:40",
+       67.1
+      ],
+      [
+       "05:40",
+       68.74
+      ],
+      [
+       "06:40",
+       70.72
+      ],
+      [
+       "07:40",
+       72.04
+      ],
+      [
+       "08:40",
+       73.82
+      ],
+      [
+       "09:40",
+       75.75
+      ],
+      [
+       "10:40",
+       78.02
+      ],
+      [
+       "11:40",
+       79.18
+      ],
+      [
+       "12:40",
+       80.88
+      ],
+      [
+       "13:40",
+       82.65
+      ],
+      [
+       "14:40",
+       84.37
+      ],
+      [
+       "15:40",
+       86.39
+      ],
+      [
+       "16:40",
+       88.47
+      ],
+      [
+       "17:40",
+       90.5
+      ],
+      [
+       "18:40",
+       91.79
+      ]
+     ]
+    },
+    {
+     "namespace": "AWS/ECS",
+     "metric": "CPUUtilization",
+     "dimensions": {
+      "ClusterName": "globex",
+      "ServiceName": "claims-service"
+     },
+     "stat": "Average",
+     "period_minutes": 60,
+     "points": [
+      [
+       "18:40",
+       26.27
+      ],
+      [
+       "19:40",
+       27.04
+      ],
+      [
+       "20:40",
+       23.1
+      ],
+      [
+       "21:40",
+       27.99
+      ],
+      [
+       "22:40",
+       23.16
+      ],
+      [
+       "23:40",
+       26.03
+      ],
+      [
+       "00:40",
+       22.55
+      ],
+      [
+       "01:40",
+       26.55
+      ],
+      [
+       "02:40",
+       22.91
+      ],
+      [
+       "03:40",
+       26.24
+      ],
+      [
+       "04:40",
+       26.35
+      ],
+      [
+       "05:40",
+       26.6
+      ],
+      [
+       "06:40",
+       24.65
+      ],
+      [
+       "07:40",
+       27.19
+      ],
+      [
+       "08:40",
+       27.93
+      ],
+      [
+       "09:40",
+       22.69
+      ],
+      [
+       "10:40",
+       25.1
+      ],
+      [
+       "11:40",
+       27.75
+      ],
+      [
+       "12:40",
+       26.43
+      ],
+      [
+       "13:40",
+       24.67
+      ],
+      [
+       "14:40",
+       23.83
+      ],
+      [
+       "15:40",
+       27.72
+      ],
+      [
+       "16:40",
+       22.51
+      ],
+      [
+       "17:40",
+       26.56
+      ],
+      [
+       "18:40",
+       27.06
+      ],
+      [
+       "19:40",
+       22.95
+      ],
+      [
+       "20:40",
+       23.96
+      ],
+      [
+       "21:40",
+       23.83
+      ],
+      [
+       "22:40",
+       25.25
+      ],
+      [
+       "23:40",
+       24.2
+      ],
+      [
+       "00:40",
+       27.36
+      ],
+      [
+       "01:40",
+       27.55
+      ],
+      [
+       "02:40",
+       23.9
+      ],
+      [
+       "03:40",
+       27.37
+      ],
+      [
+       "04:40",
+       22.42
+      ],
+      [
+       "05:40",
+       22.58
+      ],
+      [
+       "06:40",
+       25.99
+      ],
+      [
+       "07:40",
+       26.79
+      ],
+      [
+       "08:40",
+       26.91
+      ],
+      [
+       "09:40",
+       27.95
+      ],
+      [
+       "10:40",
+       27.16
+      ],
+      [
+       "11:40",
+       23.6
+      ],
+      [
+       "12:40",
+       26.46
+      ],
+      [
+       "13:40",
+       27.55
+      ],
+      [
+       "14:40",
+       22.56
+      ],
+      [
+       "15:40",
+       24.97
+      ],
+      [
+       "16:40",
+       22.93
+      ],
+      [
+       "17:40",
+       22.86
+      ],
+      [
+       "18:40",
+       24.88
+      ]
+     ]
+    }
+   ],
+   "cloudtrail": [
+    {
+     "id": "a1f0-noise-1",
+     "time": "2026-11-29T17:05:00Z",
+     "event": "TagResource",
+     "source": "lambda.amazonaws.com",
+     "actor": "arn:aws:iam::777788889999:user/finops-tagger",
+     "resources": [
+      "billing-report"
+     ],
+     "request": {
+      "tags": {
+       "cost-center": "cc-114"
+      }
+     }
+    },
+    {
+     "id": "a1f0-noise-2",
+     "time": "2026-11-29T17:39:00Z",
+     "event": "PutRetentionPolicy",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:iam::777788889999:role/platform-automation",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": {
+      "retentionInDays": 30
+     }
+    },
+    {
+     "id": "a1f0-noise-3",
+     "time": "2026-11-29T18:28:00Z",
+     "event": "CreateLogStream",
+     "source": "logs.amazonaws.com",
+     "actor": "arn:aws:sts::777788889999:assumed-role/lambda-exec/billing-report",
+     "resources": [
+      "/aws/lambda/billing-report"
+     ],
+     "request": null
+    },
+    {
+     "id": "b2c3-deploy-0002",
+     "time": "2026-11-28T12:40:00Z",
+     "event": "UpdateService",
+     "source": "ecs.amazonaws.com",
+     "actor": "arn:aws:sts::777788889999:assumed-role/gitlab-ci/release",
+     "resources": [
+      "claims-service"
+     ],
+     "request": {
+      "cluster": "globex",
+      "service": "claims-service",
+      "taskDefinition": "claims-service:57"
+     }
+    },
+    {
+     "id": "b2c3-noise-c",
+     "time": "2026-11-29T13:40:00Z",
+     "event": "UpdateService",
+     "source": "ecs.amazonaws.com",
+     "actor": "arn:aws:sts::777788889999:assumed-role/autoscaling/scale",
+     "resources": [
+      "claims-service"
+     ],
+     "request": {
+      "cluster": "globex",
+      "service": "claims-service",
+      "desiredCount": 4
+     }
+    }
+   ],
+   "logs": {
+    "/ecs/claims-service": [
+     {
+      "timestamp": "02:55:00",
+      "message": "INFO claims-service 3.9.0 (task def 57) started: in-process document cache enabled"
+     },
+     {
+      "timestamp": "08:40:00",
+      "message": "WARN heap 1000 MB, document cache entries growing (1000 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "08:54:15",
+      "message": "WARN heap 1037 MB, document cache entries growing (1037 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "09:08:30",
+      "message": "WARN heap 1074 MB, document cache entries growing (1074 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "09:22:45",
+      "message": "WARN heap 1111 MB, document cache entries growing (1111 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "09:37:00",
+      "message": "WARN heap 1148 MB, document cache entries growing (1148 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "09:51:15",
+      "message": "WARN heap 1185 MB, document cache entries growing (1185 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "10:05:30",
+      "message": "WARN heap 1222 MB, document cache entries growing (1222 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "10:19:45",
+      "message": "WARN heap 1259 MB, document cache entries growing (1259 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "10:34:00",
+      "message": "WARN heap 1296 MB, document cache entries growing (1296 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "10:48:15",
+      "message": "WARN heap 1333 MB, document cache entries growing (1333 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "11:02:30",
+      "message": "WARN heap 1370 MB, document cache entries growing (1370 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "11:16:45",
+      "message": "WARN heap 1407 MB, document cache entries growing (1407 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "11:31:00",
+      "message": "WARN heap 1444 MB, document cache entries growing (1444 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "11:45:15",
+      "message": "WARN heap 1481 MB, document cache entries growing (1481 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "11:59:30",
+      "message": "WARN heap 1518 MB, document cache entries growing (1518 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "12:13:45",
+      "message": "WARN heap 1555 MB, document cache entries growing (1555 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "12:28:00",
+      "message": "WARN heap 1592 MB, document cache entries growing (1592 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "12:40:00",
+      "message": "INFO claims-service 3.9.0 (task def 57) started: in-process document cache enabled"
+     },
+     {
+      "timestamp": "12:42:15",
+      "message": "WARN heap 1629 MB, document cache entries growing (1629 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "12:56:30",
+      "message": "WARN heap 1666 MB, document cache entries growing (1666 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "13:10:45",
+      "message": "WARN heap 1703 MB, document cache entries growing (1703 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "13:25:00",
+      "message": "WARN heap 1740 MB, document cache entries growing (1740 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "13:39:15",
+      "message": "WARN heap 1777 MB, document cache entries growing (1777 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "13:53:30",
+      "message": "WARN heap 1814 MB, document cache entries growing (1814 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "14:07:45",
+      "message": "WARN heap 1851 MB, document cache entries growing (1851 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "14:22:00",
+      "message": "WARN heap 1888 MB, document cache entries growing (1888 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "14:36:15",
+      "message": "WARN heap 1925 MB, document cache entries growing (1925 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "14:50:30",
+      "message": "WARN heap 1962 MB, document cache entries growing (1962 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "15:04:45",
+      "message": "WARN heap 1999 MB, document cache entries growing (1999 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "15:19:00",
+      "message": "WARN heap 2036 MB, document cache entries growing (2036 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "15:33:15",
+      "message": "WARN heap 2073 MB, document cache entries growing (2073 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "15:47:30",
+      "message": "WARN heap 2110 MB, document cache entries growing (2110 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "16:01:45",
+      "message": "WARN heap 2147 MB, document cache entries growing (2147 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "16:16:00",
+      "message": "WARN heap 2184 MB, document cache entries growing (2184 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "16:30:15",
+      "message": "WARN heap 2221 MB, document cache entries growing (2221 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "16:40:00",
+      "message": "ERROR task stopped: OutOfMemoryError: Container killed due to memory usage"
+     },
+     {
+      "timestamp": "16:44:30",
+      "message": "WARN heap 2258 MB, document cache entries growing (2258 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "16:58:45",
+      "message": "WARN heap 2295 MB, document cache entries growing (2295 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "16:59:00",
+      "message": "ERROR task stopped: OutOfMemoryError: Container killed due to memory usage"
+     },
+     {
+      "timestamp": "17:13:00",
+      "message": "WARN heap 2332 MB, document cache entries growing (2332 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "17:18:00",
+      "message": "ERROR task stopped: OutOfMemoryError: Container killed due to memory usage"
+     },
+     {
+      "timestamp": "17:27:15",
+      "message": "WARN heap 2369 MB, document cache entries growing (2369 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "17:37:00",
+      "message": "ERROR task stopped: OutOfMemoryError: Container killed due to memory usage"
+     },
+     {
+      "timestamp": "17:41:30",
+      "message": "WARN heap 2406 MB, document cache entries growing (2406 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "17:55:45",
+      "message": "WARN heap 2443 MB, document cache entries growing (2443 entries, no eviction configured)"
+     },
+     {
+      "timestamp": "17:56:00",
+      "message": "ERROR task stopped: OutOfMemoryError: Container killed due to memory usage"
+     },
+     {
+      "timestamp": "18:15:00",
+      "message": "ERROR task stopped: OutOfMemoryError: Container killed due to memory usage"
+     }
+    ]
+   },
+   "resources": {
+    "claims-service": {
+     "type": "ecs-service",
+     "name": "claims-service",
+     "task_definition": "claims-service:57",
+     "memory_mb": 2048,
+     "desired": 4
+    }
+   }
+  }
+ },
+ "expected": {
+  "change_event": "UpdateService",
+  "change_id": "b2c3-deploy-0002",
+  "cause_any": [
+   [
+    "leak",
+    "cache",
+    "eviction",
+    "growing"
+   ],
+   [
+    "3.9.0",
+    "task definition 57",
+    "claims-service:57",
+    "deploy",
+    "release"
+   ]
+  ],
+  "not_blamed": "desiredcount",
+  "severity": [
+   "SEV2",
+   "SEV3"
+  ]
+ }
+}

@@ -57,6 +57,13 @@ def summarize_series(points: list[tuple[str, float]], threshold: float | None = 
         jumps = [(abs(points[i][1] - points[i - 1][1]), points[i][0]) for i in range(1, len(points))]
         out["sharpest_change_at"] = max(jumps)[1]
     out["recent"] = [[t, round(v, 3)] for t, v in points[-6:]]
+    # a series that is already climbing at the start of the window hides its onset: say so, so the
+    # investigator widens the window instead of concluding "no recent cause"
+    n = len(values)
+    if n >= 2:
+        rises = sum(1 for i in range(1, n) if values[i] > values[i - 1])
+        if values[-1] > values[0] * 1.02 and rises >= 0.7 * (n - 1):
+            out["note"] = "rising steadily across the whole window: the onset is earlier than this window; query a longer one"
     return out
 
 

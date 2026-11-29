@@ -33,8 +33,9 @@ def score(report: Triage, expected: dict[str, Any]) -> dict[str, Any]:
     if want:
         checks["found_the_change"] = bool(got) and want.lower() in got.lower()
     else:
-        # nothing changed: the agent must not invent a culprit
-        checks["no_false_culprit"] = got is None or got in ("", "none")
+        # nothing went wrong: the agent must not invent a culprit (naming the scheduler that started an expected job is fine)
+        allowed = (expected.get("allowed_trigger") or "").lower()
+        checks["no_false_culprit"] = got is None or got.lower() in ("", "none") or (bool(allowed) and allowed in got.lower())
 
     # every group of cause keywords must be matched by at least one word (e.g. [["policy"], ["deny", "vpce"]])
     checks["named_the_cause"] = all(any(k in text for k in group) for group in expected.get("cause_any", []))

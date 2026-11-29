@@ -279,7 +279,8 @@ def build() -> list[dict]:
     out.append(scenario("expected-batch", "Staging search CPU at 1am", now, s,
                         "CloudWatch alarm 'search-staging-cpu' is in ALARM in account 444455556666 (acme-staging, Acme Retail): "
                         "Threshold Crossed: 2 datapoints [96.2, 97.0] were > 85.0.", ev,
-                        {"change_event": None, "cause_any": [["nightly", "scheduled", "reindex"], ["expected", "routine", "scheduled", "no action", "not an incident"]],
+                        {"change_event": None, "allowed_trigger": "StartExecution",
+                         "cause_any": [["nightly", "scheduled", "reindex"], ["expected", "routine", "scheduled", "no action", "not an incident"]],
                          "severity": ["SEV4"]}))
 
     # 6 — a Terraform bucket-policy change blocks the app ------------------------------------------
@@ -321,8 +322,82 @@ def build() -> list[dict]:
     return out
 
 
+def build_holdout() -> list[dict]:
+    """Two incidents written AFTER the prompt was tuned on the six above, to check the agent generalises."""
+    out = []
+    a = "111122223333"
+    g = "777788889999"
+
+    # H1 — an IAM policy detached from the app's role → 403s (sudden), among routine IAM noise
+    now = datetime(2026, 11, 29, 14, 20, tzinfo=timezone.utc)
+    ev = {
+        "alarms": {"orders-api-4xx": {
+            "name": "orders-api-4xx", "state": "ALARM", "namespace": "AWS/ApiGateway", "metric": "4XXError",
+            "dimensions": {"ApiName": "orders-api"}, "threshold": 40, "comparison": "GreaterThanOrEqualToThreshold", "period_seconds": 300,
+            "state_changed": iso(t(now, -5)), "reason": "Threshold Crossed: 1 datapoint [233.0] was >= 40.0", "history": []}},
+        "metrics": [
+            {"namespace": "AWS/ApiGateway", "metric": "4XXError", "dimensions": {"ApiName": "orders-api"}, "stat": "Sum", "period_minutes": 5, "threshold": 40,
+             "points": series(now, 120, 5, lambda m, r: 3 * r.random() if m < -14 else 220 + 30 * r.random(), 21)},
+            {"namespace": "AWS/Lambda", "metric": "Errors", "dimensions": {"FunctionName": "orders-api"}, "stat": "Sum", "period_minutes": 5,
+             "points": series(now, 120, 5, lambda m, r: 0 if m < -14 else 210 + 25 * r.random(), 22)},
+        ],
+        "cloudtrail": noise(a, now) + [
+            ct("9a11-detach-0001", t(now, -16), "DetachRolePolicy", "iam.amazonaws.com", f"arn:aws:iam::{a}:user/sec.audit.bot",
+               ["orders-api-exec"], {"roleName": "orders-api-exec", "policyArn": f"arn:aws:iam::{a}:policy/orders-dynamodb-rw"}),
+            ct("9a11-noise-a", t(now, -40), "CreateAccessKey", "iam.amazonaws.com", f"arn:aws:iam::{a}:user/ci-runner", ["ci-runner"], None),
+            ct("9a11-noise-b", t(now, -16), "TagRole", "iam.amazonaws.com", f"arn:aws:iam::{a}:user/sec.audit.bot", ["orders-api-exec"], {"tags": {"reviewed": "2026-11-29"}}),
+        ],
+        "logs": {"/aws/lambda/orders-api": logs(now, [
+            (-60, "INFO GET /orders/{n} 200", 30),
+            (-14, "ERROR AccessDeniedException: User: arn:aws:sts::111122223333:assumed-role/orders-api-exec/orders-api is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:us-east-1:111122223333:table/orders", 260),
+        ])},
+        "resources": {"orders-api": {"type": "lambda", "name": "orders-api", "runtime": "python3.13", "role": "orders-api-exec",
+                                     "last_modified": iso(t(now, -9000)), "environment_keys": ["TABLE"]}},
+    }
+    out.append(scenario("holdout-iam-detach", "Orders API returning 403s", now, a,
+                        "CloudWatch alarm 'orders-api-4xx' is in ALARM in account 111122223333 (acme-prod, Acme Retail): "
+                        "Threshold Crossed: 1 datapoint [233.0] was >= 40.0.", ev,
+                        {"change_event": "DetachRolePolicy", "change_id": "9a11-detach-0001",
+                         "cause_any": [["policy", "permission", "iam", "accessdenied", "not authorized"], ["dynamodb", "orders-dynamodb-rw", "detach"]],
+                         "severity": ["SEV1", "SEV2"]}))
+
+    # H2 — a memory leak shipped in a deploy 30 h ago: ECS memory climbs slowly until tasks get OOM-killed
+    now = datetime(2026, 11, 29, 18, 40, tzinfo=timezone.utc)
+    ev = {
+        "alarms": {"claims-service-memory": {
+            "name": "claims-service-memory", "state": "ALARM", "namespace": "AWS/ECS", "metric": "MemoryUtilization",
+            "dimensions": {"ClusterName": "globex", "ServiceName": "claims-service"}, "threshold": 90, "comparison": "GreaterThanOrEqualToThreshold",
+            "period_seconds": 300, "state_changed": iso(t(now, -6)), "reason": "Threshold Crossed: 2 datapoints [91.2, 92.0] were >= 90.0", "history": []}},
+        "metrics": [
+            {"namespace": "AWS/ECS", "metric": "MemoryUtilization", "dimensions": {"ClusterName": "globex", "ServiceName": "claims-service"}, "stat": "Average",
+             "period_minutes": 60, "threshold": 90, "points": series(now, 2880, 60, lambda m, r: 38 + max(0, m + 1800) * 0.0297 + r.random(), 23)},
+            {"namespace": "AWS/ECS", "metric": "CPUUtilization", "dimensions": {"ClusterName": "globex", "ServiceName": "claims-service"}, "stat": "Average",
+             "period_minutes": 60, "points": series(now, 2880, 60, lambda m, r: 22 + 6 * r.random(), 24)},
+        ],
+        "cloudtrail": noise(g, now) + [
+            ct("b2c3-deploy-0002", t(now, -1800), "UpdateService", "ecs.amazonaws.com", f"arn:aws:sts::{g}:assumed-role/gitlab-ci/release",
+               ["claims-service"], {"cluster": "globex", "service": "claims-service", "taskDefinition": "claims-service:57"}),
+            ct("b2c3-noise-c", t(now, -300), "UpdateService", "ecs.amazonaws.com", f"arn:aws:sts::{g}:assumed-role/autoscaling/scale",
+               ["claims-service"], {"cluster": "globex", "service": "claims-service", "desiredCount": 4}),
+        ],
+        "logs": {"/ecs/claims-service": logs(now, [
+            (-1800, "INFO claims-service 3.9.0 (task def 57) started: in-process document cache enabled", 2),
+            (-600, "WARN heap {n} MB, document cache entries growing ({n} entries, no eviction configured)", 40),
+            (-120, "ERROR task stopped: OutOfMemoryError: Container killed due to memory usage", 6),
+        ])},
+        "resources": {"claims-service": {"type": "ecs-service", "name": "claims-service", "task_definition": "claims-service:57", "memory_mb": 2048, "desired": 4}},
+    }
+    out.append(scenario("holdout-memory-leak", "Claims service memory climbing for a day", now, g,
+                        "CloudWatch alarm 'claims-service-memory' is in ALARM in account 777788889999 (globex-prod, Globex Health): "
+                        "Threshold Crossed: 2 datapoints [91.2, 92.0] were >= 90.0 (ECS service claims-service).", ev,
+                        {"change_event": "UpdateService", "change_id": "b2c3-deploy-0002",
+                         "cause_any": [["leak", "cache", "eviction", "growing"], ["3.9.0", "task definition 57", "claims-service:57", "deploy", "release"]],
+                         "not_blamed": "desiredcount", "severity": ["SEV2", "SEV3"]}))
+    return out
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for s in build():
+    for s in build() + build_holdout():
         (OUT / f"{s['name']}.json").write_text(json.dumps(s, indent=1))
         print("wrote", s["name"])

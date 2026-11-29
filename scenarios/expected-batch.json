@@ -385,6 +385,7 @@
  },
  "expected": {
   "change_event": null,
+  "allowed_trigger": "StartExecution",
   "cause_any": [
    [
     "nightly",
